@@ -5,7 +5,7 @@ description: "Kolukkumalai, Tamil Nadu. The full story, photos and tips from thi
 date: 2026-01-23
 endDate: 2026-01-24
 cover: ./cover.jpg
-coverAlt: "Placeholder artwork for Kolukkumalai until photos are added"
+coverAlt: "Sunrise over the hills from Kolukkumalai near Munnar"
 region: Tamil Nadu
 comingSoon: true
 featured: false

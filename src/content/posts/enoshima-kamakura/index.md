@@ -4,7 +4,7 @@ subtitle: "The full story is on its way"
 description: "Enoshima & Kamakura, Kanagawa. The full story, photos and tips from this trip are on their way."
 date: 2026-10-22
 cover: ./cover.jpg
-coverAlt: "Placeholder artwork for Enoshima & Kamakura until photos are added"
+coverAlt: "The Great Buddha of Kamakura seated at Kotoku-in"
 region: Kanagawa
 comingSoon: true
 featured: false

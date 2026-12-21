@@ -5,7 +5,7 @@ description: "Jibhi, Himachal Pradesh. The full story, photos and tips from this
 date: 2024-11-02
 endDate: 2024-11-04
 cover: ./cover.jpg
-coverAlt: "Placeholder artwork for Jibhi until photos are added"
+coverAlt: "Pine forest and snow peaks of the Great Himalayan National Park"
 region: Himachal Pradesh
 comingSoon: true
 featured: false

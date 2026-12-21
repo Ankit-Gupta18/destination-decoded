@@ -5,7 +5,7 @@ description: "Coorg, Karnataka. The full story, photos and tips from this trip a
 date: 2026-07-11
 endDate: 2026-07-12
 cover: ./cover.jpg
-coverAlt: "Placeholder artwork for Coorg until photos are added"
+coverAlt: "Green hills and valleys of Tadiandamol in Coorg"
 region: Karnataka
 comingSoon: true
 featured: false

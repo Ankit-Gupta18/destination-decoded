@@ -6,18 +6,19 @@ export const SITE = {
   title: 'Destination Decoded',
   tagline: 'Field notes from a wandering diary',
   description:
-    'A personal travel diary: the places I went, the beds I slept in, the meals I still dream about, and every photo in between.',
+    'A personal travel diary: the places I have been, the meals I still think about, and the small moments in between, from the hills of India to the streets of Japan.',
   language: 'en',
 
   author: {
     name: 'Ankit',
-    role: 'Traveller, note-taker, chronic over-packer',
-    location: 'Currently somewhere between two airports',
+    role: 'Software engineer, traveller, note-taker',
+    location: 'India, with the next trip usually open in another tab',
     bio: [
       'I started Destination Decoded as a notebook for myself: a place to keep the small things that photos alone never hold. The name of the tiny café where it rained for an hour. The guesthouse host who walked me to the bus stop. The exact smell of a night market.',
-      'Every post is a diary entry first and a guide second. I share where I stayed, what I ate, what I would do again and what I would skip, so the next traveller can decode a destination faster than I did.',
+      'So far the diary covers India and Japan: temples in Tamil Nadu, hill stations in Himachal and Kerala, Udaipur and Jaipur, and a long October in Tokyo, Kyoto and Osaka. The trips are done and the photos are saved. The stories are being written one place at a time, which is why many pages still say "coming soon".',
+      'By day I write software. The Tech tab is where I keep my engineering notes, starting with my Google Summer of Code 2022 diary with the Wikimedia Foundation. It is kept apart from the travel stories, so you can read either one without the other.',
     ],
-    /** optional: drop a photo at src/assets/author.jpg and uncomment in about.astro */
+    /** profile photo shown on the About page: src/assets/author.jpg (square crop works best) */
     quote: 'Not all those who wander are lost, but some of us definitely missed the last train.',
   },
 
@@ -26,7 +27,7 @@ export const SITE = {
     instagram: 'https://instagram.com/ankit_18.in',
     youtube: '',
     x: '',
-    github: '',
+    github: 'https://github.com/Ankit-Gupta18',
     email: '',
   },
 
@@ -50,16 +51,28 @@ export const SITE = {
 
   faq: [
     {
+      q: 'Where have you been so far?',
+      a: 'India and Japan for now, from Puri in 2022 to Kamakura in October 2026. The Destinations and Map tabs always show the current list, state by state.',
+    },
+    {
+      q: 'Why do so many stories say "coming soon"?',
+      a: 'Because I travel faster than I write. Every place already has its dates, map pin and tags. The full story and photos get added one trip at a time, and the page updates the moment I do.',
+    },
+    {
+      q: 'How are the numbers on the home page worked out?',
+      a: 'Days on the road counts each calendar day once, even when two trips overlap. Kilometres are straight-line distances from one stop to the next in date order, so the real distance is higher. States and prefectures are the distinct regions I have visited.',
+    },
+    {
+      q: 'What is the Tech tab?',
+      a: 'A separate journal for my engineering side. It starts with GSoCpedia 2022, my Google Summer of Code diary about building the Edit Request Wizard for Wikipedia, with more write-ups to come.',
+    },
+    {
       q: 'Are these sponsored?',
       a: 'No. I pay for my own trips and stays, and every rating is my honest opinion. If that ever changes, it will be written at the top of the post.',
     },
     {
-      q: 'How do you pick where to go next?',
-      a: 'Usually a photo that will not leave me alone, a cheap flight, or a friend saying "you have to see this".',
-    },
-    {
-      q: 'Can I ask for travel advice?',
-      a: 'Please do. Connect on Instagram and I will reply when I find wifi.',
+      q: 'How can I get in touch?',
+      a: 'Connect with me on Instagram (@ankit_18.in). For anything tech or open source, my GitHub is Ankit-Gupta18.',
     },
   ],
 } as const;

@@ -112,6 +112,20 @@ export function allTags(posts: Post[]) {
   return [...map.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 }
 
+/**
+ * Which post's cover represents a country on the Destinations tiles (country code → post folder name).
+ * Countries not listed here fall back to their newest post.
+ */
+export const tileCoverPost: Record<string, string> = {
+  JP: 'kyoto', // Yasaka Pagoda at dusk
+  IN: 'coorg', // green hills of Coorg
+};
+
+/** The post whose cover should be shown on a country's destination tile. */
+export function tileCover(code: string, posts: Post[]): Post {
+  return posts.find((p) => p.id === tileCoverPost[code.toUpperCase()]) ?? posts[0];
+}
+
 /** Great-circle distance between two coordinates, in kilometres. */
 function haversineKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
   const rad = Math.PI / 180;

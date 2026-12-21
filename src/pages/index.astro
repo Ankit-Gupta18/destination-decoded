@@ -52,7 +52,7 @@ const lastStop = latest.data.route[latest.data.route.length - 1];
         slides.map((p, i) => (
           <div class:list={['hero__slide', { 'is-active': i === 0 }]} data-slide>
             <Image
-              src={p.data.cover}
+              src={p.data.heroImage ?? p.data.cover}
               alt=""
               widths={[960, 1600, 2400]}
               sizes="100vw"
@@ -114,9 +114,6 @@ const lastStop = latest.data.route[latest.data.route.length - 1];
       </aside>
     </div>
 
-    <a class="hero__scroll" href="#stats" aria-label="Scroll down">
-      <span></span>
-    </a>
   </section>
 
   <!-- ============ STATS ============ -->
@@ -140,7 +137,7 @@ const lastStop = latest.data.route[latest.data.route.length - 1];
 
   <!-- ============ MARQUEE ============ -->
   <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
+    <div class="marquee__track" style={`--marquee-s:${Math.round(places.length * 3.2)}s`}>
       {
         [0, 1].map(() => (
           <div class="marquee__group">
@@ -490,42 +487,8 @@ const lastStop = latest.data.route[latest.data.route.length - 1];
       transform: scaleX(1);
     }
   }
-  .hero__scroll {
-    position: absolute;
-    left: 50%;
-    bottom: 1.6rem;
-    translate: -50% 0;
-    width: 26px;
-    height: 42px;
-    border-radius: 14px;
-    border: 1.5px solid rgba(255, 255, 255, 0.5);
-    display: grid;
-    justify-items: center;
-    padding-top: 8px;
-  }
-  .hero__scroll span {
-    width: 3px;
-    height: 8px;
-    border-radius: 3px;
-    background: #fff;
-    animation: wheel 1.8s ease-in-out infinite;
-  }
-  @keyframes wheel {
-    0% {
-      transform: translateY(0);
-      opacity: 1;
-    }
-    80%,
-    100% {
-      transform: translateY(14px);
-      opacity: 0;
-    }
-  }
   @media (max-width: 960px) {
     .hero__now {
-      display: none;
-    }
-    .hero__scroll {
       display: none;
     }
     .hero__content {
@@ -590,7 +553,8 @@ const lastStop = latest.data.route[latest.data.route.length - 1];
   .marquee__track {
     display: flex;
     width: max-content;
-    animation: marquee 38s linear infinite;
+    /* speed scales with the number of places (about 3 s per place) so it stays slow as the list grows */
+    animation: marquee var(--marquee-s, 120s) linear infinite;
   }
   .marquee:hover .marquee__track {
     animation-play-state: paused;

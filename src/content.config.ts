@@ -78,6 +78,8 @@ const posts = defineCollection({
       visits: z.array(z.object({ from: z.coerce.date(), to: z.coerce.date().optional() })).default([]),
       cover: image(),
       coverAlt: z.string(),
+      /** optional darker photo used behind the homepage hero text (falls back to `cover`) */
+      heroImage: image().optional(),
       countries: z.array(country).min(1),
       /** state / prefecture, e.g. "Rajasthan" or "Kyoto": shown on cards and counted in the stats */
       region: z.string().optional(),

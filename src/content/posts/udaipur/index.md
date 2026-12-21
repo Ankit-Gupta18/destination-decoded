@@ -5,7 +5,7 @@ description: "Udaipur, Rajasthan. The full story, photos and tips from this trip
 date: 2023-12-23
 endDate: 2023-12-26
 cover: ./cover.jpg
-coverAlt: "Placeholder artwork for Udaipur until photos are added"
+coverAlt: "The City Palace of Udaipur lit up at dusk beside Lake Pichola"
 region: Rajasthan
 comingSoon: true
 featured: true

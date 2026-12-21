@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import authorPhoto from '../assets/author.jpg';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import Subscribe from '../components/Subscribe.astro';
@@ -8,14 +10,6 @@ import { getPosts, siteStats } from '../lib/posts';
 
 const posts = await getPosts();
 const stats = siteStats(posts);
-const s = SITE.socials;
-const contacts = [
-  { href: s.email ? `mailto:${s.email}` : '', icon: 'mail', label: s.email },
-  { href: s.instagram, icon: 'instagram', label: 'Instagram' },
-  { href: s.youtube, icon: 'youtube', label: 'YouTube' },
-  { href: s.x, icon: 'twitter', label: 'X / Twitter' },
-  { href: s.github, icon: 'github', label: 'GitHub' },
-].filter((c) => c.href);
 ---
 
 <BaseLayout title="About" description={SITE.author.bio[0]}>
@@ -29,7 +23,9 @@ const contacts = [
     </div>
 
     <aside class="about__card reveal" style="--d:3">
-      <div class="avatar" aria-hidden="true"><Icon name="compass" size={54} strokeWidth={1.3} /></div>
+      <div class="avatar">
+        <Image src={authorPhoto} alt={`${SITE.author.name} on a ferry deck in Japan, a seagull flying overhead`} width={400} height={400} widths={[200, 300, 400]} sizes="160px" loading="eager" />
+      </div>
       <h2>{SITE.author.name}</h2>
       <p class="role">{SITE.author.role}</p>
       <p class="loc"><Icon name="map-pin" size={15} /> {SITE.author.location}</p>
@@ -76,22 +72,7 @@ const contacts = [
   </section>
 
   <section class="container" id="contact" style="padding-bottom:clamp(4rem,8vw,7rem)">
-    <div class="contact reveal">
-      <div>
-        <span class="eyebrow">Say hello</span>
-        <h2 class="h2">Planning a trip? <em class="accent">Ask away.</em></h2>
-      </div>
-      <div class="contact__links">
-        {
-          contacts.map((c) => (
-            <a class="btn" href={c.href} target={c.href.startsWith('mailto') ? undefined : '_blank'} rel="noopener noreferrer">
-              <Icon name={c.icon} size={18} /> {c.label}
-            </a>
-          ))
-        }
-      </div>
-    </div>
-    <div style="margin-top:1.5rem"><Subscribe /></div>
+    <Subscribe />
   </section>
 </BaseLayout>
 
@@ -130,15 +111,19 @@ const contacts = [
     text-align: center;
   }
   .avatar {
-    display: grid;
-    place-items: center;
-    width: 128px;
-    height: 128px;
+    width: 160px;
+    height: 160px;
     margin-bottom: 0.8rem;
     border-radius: 50%;
-    color: var(--accent-ink);
-    background: var(--gradient);
-    box-shadow: 0 0 0 8px var(--accent-soft), 0 20px 50px -10px color-mix(in srgb, var(--accent) 60%, transparent);
+    overflow: hidden;
+    background: var(--surface-2);
+    box-shadow: 0 0 0 4px var(--bg), 0 0 0 7px var(--accent), 0 20px 50px -10px color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  .avatar :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
   .about__card h2 {
     font-size: 1.8rem;
@@ -241,26 +226,5 @@ const contacts = [
   details p {
     padding-bottom: 1.3rem;
     color: var(--text-dim);
-  }
-
-  .contact {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 2rem;
-    flex-wrap: wrap;
-    padding: clamp(2rem, 5vw, 3.5rem);
-    border-radius: calc(var(--radius) + 6px);
-    border: 1px solid var(--line);
-    background: var(--surface);
-  }
-  .contact > div:first-child {
-    display: grid;
-    gap: 0.9rem;
-  }
-  .contact__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
   }
 </style>

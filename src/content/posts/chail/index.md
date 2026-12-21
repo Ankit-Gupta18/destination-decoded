@@ -5,7 +5,7 @@ description: "Chail, Himachal Pradesh. The full story, photos and tips from this
 date: 2026-06-19
 endDate: 2026-06-20
 cover: ./cover.jpg
-coverAlt: "Placeholder artwork for Chail until photos are added"
+coverAlt: "Mist rolling over the cedar-covered hills of Chail"
 region: Himachal Pradesh
 comingSoon: true
 featured: false

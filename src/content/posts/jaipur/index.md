@@ -5,7 +5,7 @@ description: "Jaipur, Rajasthan. The full story, photos and tips from this trip 
 date: 2026-02-07
 endDate: 2026-02-09
 cover: ./cover.jpg
-coverAlt: "Placeholder artwork for Jaipur until photos are added"
+coverAlt: "The pink sandstone facade of Hawa Mahal in Jaipur"
 region: Rajasthan
 comingSoon: true
 featured: false

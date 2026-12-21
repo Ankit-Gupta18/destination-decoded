@@ -4,7 +4,7 @@ subtitle: "The full story is on its way"
 description: "Mt. Fuji, Yamanashi. The full story, photos and tips from this trip are on their way."
 date: 2026-10-12
 cover: ./cover.jpg
-coverAlt: "Placeholder artwork for Mt. Fuji until photos are added"
+coverAlt: "Snow-capped Mount Fuji against a clear blue sky"
 region: Yamanashi
 comingSoon: true
 featured: false

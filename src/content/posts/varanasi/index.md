@@ -5,7 +5,7 @@ description: "Varanasi, Uttar Pradesh. The full story, photos and tips from this
 date: 2024-12-21
 endDate: 2024-12-23
 cover: ./cover.jpg
-coverAlt: "Placeholder artwork for Varanasi until photos are added"
+coverAlt: "Boats along the ghats of Varanasi in the morning haze"
 region: Uttar Pradesh
 comingSoon: true
 featured: false

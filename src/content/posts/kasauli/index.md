@@ -5,7 +5,7 @@ description: "Kasauli, Himachal Pradesh. The full story, photos and tips from th
 date: 2026-06-20
 endDate: 2026-06-21
 cover: ./cover.jpg
-coverAlt: "Placeholder artwork for Kasauli until photos are added"
+coverAlt: "Hills of Kasauli glowing at sunset"
 region: Himachal Pradesh
 comingSoon: true
 featured: false

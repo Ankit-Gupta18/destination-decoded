@@ -5,7 +5,7 @@ description: "Goa, India. The full story, photos and tips from this trip are on 
 date: 2026-09-11
 endDate: 2026-09-14
 cover: ./cover.jpg
-coverAlt: "Placeholder artwork for Goa until photos are added"
+coverAlt: "Palm trees and golden sand at Palolem Beach, Goa"
 region: Goa
 comingSoon: true
 featured: false

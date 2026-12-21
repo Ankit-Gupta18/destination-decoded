@@ -4,7 +4,7 @@ subtitle: "The full story is on its way"
 description: "Amanohashidate, Kyoto. The full story, photos and tips from this trip are on their way."
 date: 2026-10-19
 cover: ./cover.jpg
-coverAlt: "Placeholder artwork for Amanohashidate until photos are added"
+coverAlt: "Aerial view of the Amanohashidate sandbar across Miyazu Bay"
 region: Kyoto
 comingSoon: true
 featured: false

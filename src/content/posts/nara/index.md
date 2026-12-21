@@ -4,7 +4,7 @@ subtitle: "The full story is on its way"
 description: "Nara, Japan. The full story, photos and tips from this trip are on their way."
 date: 2026-10-16
 cover: ./cover.jpg
-coverAlt: "Placeholder artwork for Nara until photos are added"
+coverAlt: "The vermilion gate of Kasuga-taisha shrine in Nara"
 region: Nara
 comingSoon: true
 featured: false

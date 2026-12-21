@@ -5,7 +5,7 @@ description: "Jagannath Puri, Odisha. The full story, photos and tips from this 
 date: 2022-11-20
 endDate: 2022-11-22
 cover: ./cover.jpg
-coverAlt: "Placeholder artwork for Jagannath Puri until photos are added"
+coverAlt: "The Jagannath Temple spires in Puri"
 region: Odisha
 comingSoon: true
 featured: false

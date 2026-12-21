@@ -5,7 +5,7 @@ description: "Chikmagalur, Karnataka. The full story, photos and tips from this 
 date: 2026-08-28
 endDate: 2026-08-30
 cover: ./cover.jpg
-coverAlt: "Placeholder artwork for Chikmagalur until photos are added"
+coverAlt: "Misty Baba Budan hills near Chikmagalur"
 region: Karnataka
 comingSoon: true
 featured: false

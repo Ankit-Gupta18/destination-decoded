@@ -5,7 +5,7 @@ description: "Kyoto, Japan. The full story, photos and tips from this trip are o
 date: 2026-10-14
 endDate: 2026-10-17
 cover: ./cover.jpg
-coverAlt: "Placeholder artwork for Kyoto until photos are added"
+coverAlt: "Yasaka Pagoda glowing at dusk above a lantern-lit lane in Higashiyama, Kyoto"
 region: Kyoto
 comingSoon: true
 featured: true

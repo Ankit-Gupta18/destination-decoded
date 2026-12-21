@@ -5,7 +5,8 @@ description: "Munnar, Kerala. The full story, photos and tips from this trip are
 date: 2026-01-25
 endDate: 2026-01-26
 cover: ./cover.jpg
-coverAlt: "Placeholder artwork for Munnar until photos are added"
+heroImage: ../kolukkumalai/cover.jpg
+coverAlt: "Rolling green hills of Eravikulam near Munnar"
 region: Kerala
 comingSoon: true
 featured: true

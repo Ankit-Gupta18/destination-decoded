@@ -8,7 +8,8 @@ visits:
   - { from: 2026-10-11, to: 2026-10-14 }
   - { from: 2026-10-22, to: 2026-10-24 }
 cover: ./cover.jpg
-coverAlt: "Placeholder artwork for Tokyo until photos are added"
+heroImage: ./hero.jpg
+coverAlt: "Neon-lit Shibuya Crossing seen from above in Tokyo"
 region: Tokyo
 comingSoon: true
 featured: true

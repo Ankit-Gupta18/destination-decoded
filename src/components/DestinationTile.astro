@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import { countryUrl, flag, uniqueDays, regionsOf, type Post } from '../lib/posts';
+import { countryUrl, flag, uniqueDays, regionsOf, tileCover, type Post } from '../lib/posts';
 
 interface Props {
   name: string;
@@ -10,7 +10,7 @@ interface Props {
   delay?: number;
 }
 const { name, code, posts, delay = 0 } = Astro.props;
-const cover = posts[0];
+const cover = tileCover(code, posts);
 const days = uniqueDays(posts);
 const regions = regionsOf(posts).length;
 ---

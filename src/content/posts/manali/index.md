@@ -5,7 +5,7 @@ description: "Manali, Himachal Pradesh. The full story, photos and tips from thi
 date: 2025-02-08
 endDate: 2025-02-10
 cover: ./cover.jpg
-coverAlt: "Placeholder artwork for Manali until photos are added"
+coverAlt: "Snow-capped peaks above Solang Valley near Manali"
 region: Himachal Pradesh
 comingSoon: true
 featured: false

@@ -5,7 +5,7 @@ description: "Osaka, Japan. The full story, photos and tips from this trip are o
 date: 2026-10-17
 endDate: 2026-10-21
 cover: ./cover.jpg
-coverAlt: "Placeholder artwork for Osaka until photos are added"
+coverAlt: "Neon signs along the Dotonbori canal in Osaka"
 region: Osaka
 comingSoon: true
 featured: false
