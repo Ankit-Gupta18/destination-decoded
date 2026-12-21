@@ -1,0 +1,102 @@
+---
+import Icon from './Icon.astro';
+import { SITE } from '../config';
+
+const action = SITE.newsletterAction;
+const insta = SITE.socials.instagram;
+---
+
+<section class="subscribe reveal">
+  <div class="subscribe__glow" aria-hidden="true"></div>
+  <div class="subscribe__inner">
+    <span class="eyebrow">Stay on the road with me</span>
+    {
+      action ? (
+        <>
+          <h2 class="h2">New diary entries, <em class="accent">straight to you.</em></h2>
+          <p class="lead">One short note whenever a new story goes up. No spam, no sponsors, just places worth knowing about.</p>
+        </>
+      ) : (
+        <>
+          <h2 class="h2">Connect with me, <em class="accent">as the journey happens.</em></h2>
+          <p class="lead">New stories, photos and moments from the road show up on Instagram. No spam, no sponsors, just places worth knowing about.</p>
+        </>
+      )
+    }
+
+    {
+      action ? (
+        <form class="subscribe__form" action={action} method="post">
+          <label class="sr-only" for="sub-email">Email address</label>
+          <input id="sub-email" type="email" name="email" placeholder="you@email.com" required autocomplete="email" />
+          <button class="btn btn--primary" type="submit">
+            Subscribe <Icon name="arrow-right" size={18} />
+          </button>
+        </form>
+      ) : (
+        <div class="subscribe__actions">
+          {insta && (
+            <a class="btn btn--primary" href={insta} target="_blank" rel="noopener noreferrer">
+              <Icon name="instagram" size={18} /> Connect on Instagram
+            </a>
+          )}
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .subscribe {
+    position: relative;
+    overflow: hidden;
+    border-radius: calc(var(--radius) + 8px);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1.5rem, 5vw, 4rem);
+    text-align: center;
+    isolation: isolate;
+  }
+  .subscribe__glow {
+    position: absolute;
+    inset: -40% -10% auto -10%;
+    height: 90%;
+    z-index: -1;
+    background: radial-gradient(60% 60% at 50% 0%, color-mix(in srgb, var(--accent) 38%, transparent), transparent 70%);
+    filter: blur(30px);
+    opacity: 0.7;
+  }
+  .subscribe__inner {
+    display: grid;
+    justify-items: center;
+    gap: 1.2rem;
+  }
+  .subscribe__inner .lead {
+    max-width: 48ch;
+  }
+  .subscribe__form {
+    display: flex;
+    gap: 0.6rem;
+    width: min(100%, 460px);
+    margin-top: 0.6rem;
+    padding: 0.4rem;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg);
+  }
+  .subscribe__form input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    padding: 0 1rem;
+    outline: 0;
+  }
+  .subscribe__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 0.6rem;
+  }
+</style>

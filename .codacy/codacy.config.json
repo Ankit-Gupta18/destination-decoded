@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "metadata": {
+    "source": "auto",
+    "provider": null,
+    "organization": null,
+    "repositoryId": null,
+    "repositoryName": null,
+    "createdAt": "2026-12-21T08:54:46.701Z",
+    "updatedAt": "2026-12-21T08:54:46.701Z",
+    "languages": []
+  },
+  "tools": [],
+  "exclude": []
+}

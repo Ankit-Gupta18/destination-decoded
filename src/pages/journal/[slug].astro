@@ -1,0 +1,1126 @@
+---
+import { render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import Stars from '../../components/Stars.astro';
+import PostCard from '../../components/PostCard.astro';
+import TravelMap from '../../components/TravelMap.astro';
+import Giscus from '../../components/Giscus.astro';
+import { STAY_TYPES, PLACE_TYPES } from '../../lib/meta';
+import {
+  getPosts, url, postUrl, countryUrl, flag, postDates, formatDate, tripDays, readingTime, relatedPosts, countryLabel, type Post,
+} from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[i - 1] as Post | undefined, older: posts[i + 1] as Post | undefined, posts },
+  }));
+}
+
+const { post, newer, older, posts } = Astro.props;
+const d = post.data;
+const { Content, headings } = await render(post);
+
+const days = tripDays(post);
+const minutes = readingTime(post.body);
+const related = relatedPosts(post, posts, 3);
+const og = await getImage({ src: d.cover, width: 1200, height: 630, format: 'jpg' });
+
+const gallery = await Promise.all(d.gallery.map(async (g) => ({ ...g, full: (await getImage({ src: g.src, width: 2000, format: 'webp' })).src })));
+
+const placeTypes = [...new Set(d.places.map((p) => p.type))];
+const mapStops = d.route;
+
+// table of contents: markdown headings + the structured sections
+const toc: { id: string; text: string; depth: number }[] = [
+  ...headings.filter((h) => h.depth === 2 || h.depth === 3).map((h) => ({ id: h.slug, text: h.text, depth: h.depth })),
+];
+const routeTitle = mapStops.length > 1 ? 'The route' : 'On the map';
+if (mapStops.length) toc.push({ id: 'route', text: routeTitle, depth: 2 });
+if (d.stays.length) toc.push({ id: 'stays', text: 'Where I stayed', depth: 2 });
+if (d.places.length) toc.push({ id: 'places', text: 'Places & eats', depth: 2 });
+if (gallery.length) toc.push({ id: 'gallery', text: 'Photo gallery', depth: 2 });
+if (d.tips.length) toc.push({ id: 'tips', text: 'Tips for you', depth: 2 });
+
+const glance = [
+  { icon: 'calendar-days', label: 'When', value: postDates(post) },
+  { icon: 'clock', label: 'Duration', value: `${days} ${days === 1 ? 'day' : 'days'}` },
+  { icon: 'map-pin', label: 'Where', value: [d.region, d.countries.map((c) => c.name).join(' & ')].filter(Boolean).join(', ') },
+  d.budget && { icon: 'wallet', label: 'Budget', value: d.budget },
+  d.bestTime && { icon: 'sun', label: 'Best time', value: d.bestTime },
+  d.travelStyle && { icon: 'backpack', label: 'Style', value: d.travelStyle },
+  d.transport.length && { icon: 'train-front', label: 'Getting around', value: d.transport.join(' · ') },
+].filter(Boolean) as { icon: string; label: string; value: string }[];
+
+const shareUrl = new URL(postUrl(post), Astro.site).href;
+const shareText = encodeURIComponent(`${d.title} · Destination Decoded`);
+---
+
+<BaseLayout
+  title={d.title}
+  description={d.description}
+  image={og.src}
+  type="article"
+  publishedTime={d.date}
+  noindex={d.comingSoon}
+  hero
+>
+  <div class="progress" aria-hidden="true"><i data-progress></i></div>
+
+  <!-- ============ HERO ============ -->
+  <header class="phero">
+    <div class="phero__img">
+      <Image
+        src={d.cover}
+        alt={d.coverAlt}
+        widths={[900, 1600, 2400]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+        data-parallax="0.18"
+      />
+    </div>
+    <div class="phero__shade"></div>
+    <div class="container phero__content">
+      <nav class="crumbs reveal" aria-label="Breadcrumb">
+        <a href={url('journal/')}>Journal</a>
+        <Icon name="chevron-right" size={14} />
+        <a href={countryUrl(d.countries[0].name)}>{flag(d.countries[0].code)} {countryLabel(post)}</a>
+      </nav>
+      <h1 class="phero__title reveal" style="--d:1">{d.title}</h1>
+      {d.subtitle && <p class="phero__sub reveal" style="--d:2">{d.subtitle}</p>}
+      <div class="phero__meta reveal" style="--d:3">
+        <span><Icon name="calendar-days" size={16} />{postDates(post)}</span>
+        <span><Icon name="clock" size={16} />{days} {days === 1 ? 'day' : 'days'}</span>
+        {!d.comingSoon && <span><Icon name="book-open" size={16} />{minutes} min read</span>}
+        {d.comingSoon && <span><Icon name="camera" size={16} />Photos &amp; story coming soon</span>}
+        {d.rating && <span><Stars value={d.rating} size={15} showNumber /></span>}
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ BODY ============ -->
+  <div class="container post-layout">
+    <aside class="sidebar" aria-label="Trip details">
+      <div class="glance reveal">
+        <h2 class="glance__title"><Icon name="compass" size={18} /> Trip at a glance</h2>
+        <dl>
+          {
+            glance.map((g) => (
+              <div>
+                <dt><Icon name={g.icon} size={15} />{g.label}</dt>
+                <dd>{g.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <div class="glance__countries">
+          {
+            d.countries.map((c) => (
+              <a class="chip" href={countryUrl(c.name)}>{flag(c.code)} {c.name}</a>
+            ))
+          }
+        </div>
+      </div>
+
+      <nav class="toc" aria-label="On this page" data-toc>
+        <h2 class="toc__title">On this page</h2>
+        <ol>
+          {
+            toc.map((t) => (
+              <li class:list={{ 'is-sub': t.depth === 3 }}>
+                <a href={`#${t.id}`} data-toc-link={t.id}>{t.text}</a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+
+      <div class="share">
+        <button class="icon-btn" type="button" data-copy={shareUrl} aria-label="Copy link"><Icon name="link" size={17} /></button>
+        <a class="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="Share on X" href={`https://twitter.com/intent/tweet?text=${shareText}&url=${encodeURIComponent(shareUrl)}`}><Icon name="twitter" size={17} /></a>
+        <a class="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp" href={`https://wa.me/?text=${shareText}%20${encodeURIComponent(shareUrl)}`}><Icon name="message-circle" size={17} /></a>
+        <button class="icon-btn" type="button" data-share aria-label="Share"><Icon name="share-2" size={17} /></button>
+      </div>
+    </aside>
+
+    <article class="article">
+      {
+        d.comingSoon && (
+          <aside class="soon reveal" aria-label="Story status">
+            <h2><Icon name="pen-line" size={18} /> The story is on its way</h2>
+            <p>
+              I have already been to {d.route.map((r) => r.name).join(' and ')}. The diary entry, photographs and tips are still being written, and this page
+              will fill up as soon as they are ready.
+            </p>
+            <ul class="chip-row">
+              {['The story', 'Photo gallery', 'Where I stayed', 'Places & eats', 'Tips'].map((s) => (
+                <li class="chip">{s}</li>
+              ))}
+            </ul>
+          </aside>
+        )
+      }
+      {
+        d.highlights.length > 0 && (
+          <section class="highlights reveal" aria-label="Highlights">
+            <h2><Icon name="sparkles" size={18} /> Trip highlights</h2>
+            <ul>
+              {d.highlights.map((h) => (
+                <li>
+                  <Icon name="check" size={16} strokeWidth={2.4} />
+                  {h}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      <div class="prose" data-prose>
+        <Content />
+      </div>
+
+      {
+        mapStops.length > 0 && (
+          <section class="block" id="route">
+            <header class="block__head">
+              <span class="eyebrow">{mapStops.length > 1 ? 'Follow along' : 'Pinned'}</span>
+              <h2 class="block__title">{routeTitle}</h2>
+            </header>
+            <TravelMap mode="route" stops={mapStops} height="440px" label={`Map for ${d.title}`} />
+            <ol class="stops">
+              {mapStops.map((s, i) => (
+                <li data-focus-stop={i}>
+                  <span class="stops__n">{i + 1}</span>
+                  <span>
+                    <strong>{s.name}</strong>
+                    {s.note && <small>{s.note}</small>}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )
+      }
+
+      {
+        d.stays.length > 0 && (
+          <section class="block" id="stays">
+            <header class="block__head">
+              <span class="eyebrow">Sleep well</span>
+              <h2 class="block__title">Where I stayed</h2>
+            </header>
+            <div class="stays">
+              {d.stays.map((s) => {
+                const t = STAY_TYPES[s.type] ?? STAY_TYPES.other;
+                return (
+                  <article class="stay reveal">
+                    <div class="stay__media">
+                      {s.image ? (
+                        <Image src={s.image} alt={s.name} widths={[400, 700]} sizes="(min-width: 900px) 340px, 90vw" loading="lazy" />
+                      ) : (
+                        <Image src={d.cover} alt="" widths={[400, 700]} sizes="(min-width: 900px) 340px, 90vw" loading="lazy" class="stay__fallback" />
+                      )}
+                      <span class="stay__type"><Icon name={t.icon} size={14} />{t.label}</span>
+                    </div>
+                    <div class="stay__body">
+                      <h3>{s.name}</h3>
+                      <p class="stay__place"><Icon name="map-pin" size={14} />{s.place}</p>
+                      <div class="stay__row">
+                        {s.rating && <Stars value={s.rating} showNumber />}
+                        {s.nights && <span class="pill">{s.nights} {s.nights === 1 ? 'night' : 'nights'}</span>}
+                        {s.price && <span class="pill pill--accent">{s.price}</span>}
+                      </div>
+                      {s.note && <p class="stay__note">{s.note}</p>}
+                      {s.link && (
+                        <a class="stay__link" href={s.link} target="_blank" rel="noopener noreferrer">
+                          Visit website <Icon name="arrow-up-right" size={15} />
+                        </a>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        )
+      }
+
+      {
+        d.places.length > 0 && (
+          <section class="block" id="places">
+            <header class="block__head">
+              <span class="eyebrow">Eat, see, do</span>
+              <h2 class="block__title">Places &amp; eats</h2>
+            </header>
+            {placeTypes.length > 1 && (
+              <div class="chip-row place-filter" data-place-filter role="group" aria-label="Filter places by type">
+                <button class="chip" type="button" data-type="" aria-pressed="true">All <small>{d.places.length}</small></button>
+                {placeTypes.map((t) => (
+                  <button class="chip" type="button" data-type={t} aria-pressed="false">
+                    <Icon name={(PLACE_TYPES[t] ?? PLACE_TYPES.other).icon} size={14} />
+                    {(PLACE_TYPES[t] ?? PLACE_TYPES.other).label}
+                  </button>
+                ))}
+              </div>
+            )}
+            <ul class="places" data-places>
+              {d.places.map((p) => {
+                const t = PLACE_TYPES[p.type] ?? PLACE_TYPES.other;
+                return (
+                  <li class="place" data-type={p.type}>
+                    <span class="place__icon"><Icon name={t.icon} size={20} /></span>
+                    <div>
+                      <div class="place__top">
+                        <h3>{p.name}</h3>
+                        {p.day && <span class="pill">{p.day}</span>}
+                      </div>
+                      {p.note && <p>{p.note}</p>}
+                      {p.rating && <Stars value={p.rating} size={12} />}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        gallery.length > 0 && (
+          <section class="block" id="gallery">
+            <header class="block__head">
+              <span class="eyebrow">{gallery.length} {gallery.length === 1 ? 'frame' : 'frames'}</span>
+              <h2 class="block__title">Photo gallery</h2>
+            </header>
+            <div class:list={['gallery', { 'gallery--single': gallery.length === 1 }]}>
+              {gallery.map((g) => (
+                <figure class="gallery__item reveal">
+                  <button
+                    type="button"
+                    data-lb-src={g.full}
+                    data-lb-group="post"
+                    data-lb-caption={g.caption ?? g.alt}
+                    data-lb-alt={g.alt}
+                    aria-label={`Open photo: ${g.alt}`}
+                  >
+                    <Image src={g.src} alt={g.alt} widths={[500, 800, 1200]} sizes="(min-width: 900px) 420px, 90vw" loading="lazy" />
+                    {g.caption && <figcaption>{g.caption}</figcaption>}
+                    <span class="gallery__zoom"><Icon name="expand" size={16} /></span>
+                  </button>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )
+      }
+
+      {
+        d.tips.length > 0 && (
+          <section class="block" id="tips">
+            <header class="block__head">
+              <span class="eyebrow">Learn from my mistakes</span>
+              <h2 class="block__title">Tips for you</h2>
+            </header>
+            <ol class="tips">
+              {d.tips.map((t, i) => (
+                <li class="reveal">
+                  <span class="tips__n">{String(i + 1).padStart(2, '0')}</span>
+                  <p>{t}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )
+      }
+
+      <footer class="post-foot">
+        {d.tags.length > 0 && (
+          <div class="chip-row">
+            {d.tags.map((t) => (
+              <a class="chip" href={url(`journal/?q=${encodeURIComponent(t)}`)}>#{t}</a>
+            ))}
+          </div>
+        )}
+        <p class="post-foot__note">
+          Visited {postDates(post)}. Found this useful? Share it with someone who is planning a trip.
+        </p>
+      </footer>
+
+      <Giscus />
+    </article>
+  </div>
+
+  <!-- ============ PREV / NEXT ============ -->
+  <section class="container pn">
+    {
+      older ? (
+        <a class="pn__item" href={postUrl(older)}>
+          <span class="eyebrow">Previous trip</span>
+          <strong>{older.data.title}</strong>
+          <small><Icon name="arrow-left" size={14} /> {countryLabel(older)} · {formatDate(older.data.date, 'month')}</small>
+        </a>
+      ) : <span />
+    }
+    {
+      newer ? (
+        <a class="pn__item pn__item--next" href={postUrl(newer)}>
+          <span class="eyebrow">Next trip</span>
+          <strong>{newer.data.title}</strong>
+          <small>{countryLabel(newer)} · {formatDate(newer.data.date, 'month')} <Icon name="arrow-right" size={14} /></small>
+        </a>
+      ) : <span />
+    }
+  </section>
+
+  {
+    related.length > 0 && (
+      <section class="section container" style="padding-top:clamp(2rem,5vw,4rem)">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Keep exploring</span>
+            <h2 class="h2">You might also like</h2>
+          </div>
+        </div>
+        <div class="related">
+          {related.map((p, i) => (
+            <PostCard post={p} delay={i} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<script>
+  /* reading progress */
+  const bar = document.querySelector<HTMLElement>('[data-progress]');
+  const article = document.querySelector<HTMLElement>('.article');
+  if (bar && article) {
+    const update = () => {
+      const rect = article.getBoundingClientRect();
+      const total = rect.height - window.innerHeight * 0.6;
+      const done = Math.min(1, Math.max(0, (-rect.top + window.innerHeight * 0.2) / total));
+      bar.style.transform = `scaleX(${done})`;
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
+  /* table of contents scroll-spy */
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
+  if (links.length) {
+    const targets = links
+      .map((l) => ({ link: l, el: document.getElementById(l.dataset.tocLink!) }))
+      .filter((x): x is { link: HTMLAnchorElement; el: HTMLElement } => !!x.el);
+    const setActive = () => {
+      const line = window.innerHeight * 0.28;
+      let current = targets[0];
+      for (const t of targets) if (t.el.getBoundingClientRect().top - line <= 0) current = t;
+      links.forEach((l) => l.classList.toggle('is-active', current && l === current.link));
+    };
+    window.addEventListener('scroll', setActive, { passive: true });
+    setActive();
+  }
+
+  /* places filter */
+  const filter = document.querySelector('[data-place-filter]');
+  const list = document.querySelector('[data-places]');
+  if (filter && list) {
+    filter.addEventListener('click', (e) => {
+      const chip = (e.target as HTMLElement).closest<HTMLElement>('.chip');
+      if (!chip) return;
+      const type = chip.dataset.type || '';
+      filter.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      list.querySelectorAll<HTMLElement>('.place').forEach((p) => (p.hidden = !!type && p.dataset.type !== type));
+    });
+  }
+</script>
+
+<style>
+  /* progress bar */
+  .progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 3px;
+    z-index: 120;
+    background: transparent;
+  }
+  .progress i {
+    display: block;
+    height: 100%;
+    transform: scaleX(0);
+    transform-origin: left;
+    background: var(--gradient);
+    box-shadow: 0 0 14px var(--accent);
+  }
+
+  /* hero */
+  .phero {
+    position: relative;
+    min-height: min(88svh, 860px);
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    isolation: isolate;
+    color: #fff;
+  }
+  .phero__img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+  .phero__img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    will-change: transform;
+  }
+  .phero__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to top, var(--bg) 0%, rgba(5, 5, 5, 0.6) 35%, rgba(5, 5, 5, 0.1) 70%),
+      linear-gradient(to bottom, rgba(5, 5, 5, 0.55), transparent 30%);
+  }
+  .phero__content {
+    display: grid;
+    gap: 1.2rem;
+    justify-items: start;
+    padding-block: calc(var(--header-h) + 5rem) clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .crumbs {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(8, 8, 9, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(12px);
+    font-size: 0.82rem;
+    color: #d9d3c6;
+  }
+  .crumbs a:hover {
+    color: #fff;
+  }
+  .phero__title {
+    font-size: clamp(2.5rem, 7vw, 6rem);
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    max-width: 18ch;
+    text-shadow: 0 6px 50px rgba(0, 0, 0, 0.45);
+  }
+  .phero__sub {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.15rem, 2.2vw, 1.7rem);
+    color: #e5dfd2;
+    max-width: 44ch;
+    line-height: 1.35;
+  }
+  .phero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.6rem;
+    margin-top: 0.6rem;
+    font-size: 0.92rem;
+    color: #d9d3c6;
+  }
+  .phero__meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .phero__meta :global(.stars) {
+    color: var(--accent-2);
+  }
+
+  /* layout */
+  .post-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-areas: 'article aside';
+    gap: clamp(2rem, 5vw, 5rem);
+    padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem);
+    align-items: start;
+  }
+  .article {
+    grid-area: article;
+    min-width: 0;
+    max-width: 780px;
+  }
+  .sidebar {
+    grid-area: aside;
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+    display: grid;
+    gap: 1.25rem;
+    max-height: calc(100vh - var(--header-h) - 3rem);
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding-bottom: 1rem;
+  }
+  .sidebar::-webkit-scrollbar {
+    display: none;
+  }
+  @media (max-width: 1040px) {
+    .post-layout {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'aside' 'article';
+    }
+    .sidebar {
+      position: static;
+      max-height: none;
+      overflow: visible;
+    }
+    .toc {
+      display: none;
+    }
+    .article {
+      max-width: none;
+    }
+  }
+
+  .glance,
+  .toc {
+    padding: 1.4rem;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .glance__title,
+  .toc__title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    margin-bottom: 1.1rem;
+  }
+  .glance dl {
+    margin: 0;
+    display: grid;
+    gap: 0.95rem;
+  }
+  .glance dt {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .glance dd {
+    margin: 0.2rem 0 0;
+    color: var(--text);
+    font-size: 0.96rem;
+    line-height: 1.4;
+  }
+  .glance__countries {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1.2rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--line);
+  }
+  .toc ol {
+    display: grid;
+    gap: 0.1rem;
+    border-left: 1px solid var(--line);
+  }
+  .toc a {
+    display: block;
+    padding: 0.38rem 0 0.38rem 1rem;
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    font-size: 0.9rem;
+    line-height: 1.35;
+    color: var(--text-dim);
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .toc .is-sub a {
+    padding-left: 1.8rem;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+  .toc a:hover {
+    color: var(--text);
+  }
+  .toc a.is-active {
+    color: var(--accent-2);
+    border-left-color: var(--accent);
+  }
+  .share {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  /* "story coming soon" notice */
+  .soon {
+    margin-bottom: 3rem;
+    padding: 1.6rem 1.7rem;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--accent-soft), transparent 70%), var(--surface);
+    border: 1px dashed var(--line-strong);
+    display: grid;
+    gap: 0.9rem;
+  }
+  .soon h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .soon h2 :global(.icon) {
+    color: var(--accent-2);
+  }
+  .soon p {
+    color: var(--text-dim);
+    max-width: 60ch;
+  }
+  .soon .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .soon .chip {
+    cursor: default;
+    opacity: 0.75;
+  }
+
+  /* highlights */
+  .highlights {
+    margin-bottom: 3rem;
+    padding: 1.6rem 1.7rem;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--accent-soft), transparent 70%), var(--surface);
+    border: 1px solid var(--line);
+  }
+  .highlights h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    margin-bottom: 1.1rem;
+  }
+  .highlights ul {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .highlights li {
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .highlights li :global(.icon) {
+    flex: none;
+    margin-top: 0.22rem;
+    color: var(--good);
+  }
+
+  /* structured blocks */
+  .block {
+    margin-top: clamp(3.5rem, 7vw, 5.5rem);
+  }
+  .block__head {
+    display: grid;
+    gap: 0.7rem;
+    margin-bottom: 1.6rem;
+  }
+  .block__title {
+    font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+    letter-spacing: -0.03em;
+  }
+
+  .stops {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1.2rem;
+  }
+  .stops li {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    cursor: pointer;
+    transition: border-color 0.25s, transform 0.3s var(--ease);
+  }
+  .stops li:hover {
+    border-color: var(--accent);
+    transform: translateX(4px);
+  }
+  .stops__n {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--gradient);
+    color: var(--accent-ink);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .stops strong {
+    display: block;
+    color: var(--text);
+    font-weight: 550;
+  }
+  .stops small {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .stays {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .stay {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.5s var(--ease);
+  }
+  .stay:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-3px);
+  }
+  .stay__media {
+    position: relative;
+    min-height: 220px;
+    background: var(--surface-2);
+  }
+  .stay__media :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .stay__media :global(.stay__fallback) {
+    filter: saturate(0.8) brightness(0.8);
+  }
+  .stay__type {
+    position: absolute;
+    top: 0.9rem;
+    left: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(8, 8, 9, 0.65);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #fff;
+    font-size: 0.76rem;
+  }
+  .stay__body {
+    display: grid;
+    gap: 0.7rem;
+    padding: 1.4rem 1.5rem;
+    align-content: start;
+  }
+  .stay__body h3 {
+    font-size: 1.45rem;
+  }
+  .stay__place {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  .stay__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .pill {
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    white-space: nowrap;
+  }
+  .pill--accent {
+    border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+    color: var(--accent-2);
+    background: var(--accent-soft);
+  }
+  .stay__note {
+    color: var(--text-dim);
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
+  .stay__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent-2);
+  }
+  @media (max-width: 720px) {
+    .stay {
+      grid-template-columns: 1fr;
+    }
+    .stay__media {
+      min-height: 200px;
+    }
+  }
+
+  .place-filter {
+    margin-bottom: 1.2rem;
+  }
+  .places {
+    display: grid;
+    gap: 0.7rem;
+  }
+  .place {
+    display: flex;
+    gap: 1rem;
+    padding: 1.1rem 1.2rem;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    transition: border-color 0.25s;
+  }
+  .place[hidden] {
+    display: none;
+  }
+  .place:hover {
+    border-color: var(--line-strong);
+  }
+  .place__icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: var(--accent-2);
+  }
+  .place__top {
+    display: flex;
+    gap: 0.7rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .place h3 {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .place p {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    margin: 0.25rem 0 0.4rem;
+    line-height: 1.55;
+  }
+
+  .gallery {
+    columns: 2;
+    column-gap: 1rem;
+  }
+  .gallery--single {
+    columns: 1;
+  }
+  .gallery__item {
+    margin: 0 0 1rem;
+    break-inside: avoid;
+  }
+  .gallery__item button {
+    position: relative;
+    display: block;
+    width: 100%;
+    border-radius: 18px;
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+  .gallery__item :global(img) {
+    width: 100%;
+    transition: transform 1.2s var(--ease);
+  }
+  .gallery__item button:hover :global(img) {
+    transform: scale(1.05);
+  }
+  .gallery__item figcaption {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 2.5rem 1rem 0.9rem;
+    text-align: left;
+    font-size: 0.82rem;
+    color: #eee8dc;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.78), transparent);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.35s, transform 0.5s var(--ease);
+  }
+  .gallery__item button:hover figcaption,
+  .gallery__item button:focus-visible figcaption {
+    opacity: 1;
+    transform: none;
+  }
+  .gallery__zoom {
+    position: absolute;
+    top: 0.8rem;
+    right: 0.8rem;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(8, 8, 9, 0.6);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .gallery__item button:hover .gallery__zoom {
+    opacity: 1;
+  }
+  @media (hover: none) {
+    .gallery__item figcaption,
+    .gallery__zoom {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (max-width: 560px) {
+    .gallery {
+      columns: 1;
+    }
+  }
+
+  .tips {
+    display: grid;
+    gap: 0.8rem;
+  }
+  .tips li {
+    display: flex;
+    gap: 1.2rem;
+    padding: 1.2rem 1.4rem;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .tips__n {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-style: italic;
+    line-height: 1;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    flex: none;
+  }
+  .tips p {
+    color: var(--text);
+  }
+
+  .post-foot {
+    display: grid;
+    gap: 1rem;
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .post-foot__note {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  /* prev / next */
+  .pn {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding-bottom: 2rem;
+  }
+  .pn__item {
+    display: grid;
+    gap: 0.6rem;
+    padding: 1.6rem 1.8rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    transition: border-color 0.3s, transform 0.5s var(--ease), background 0.3s;
+  }
+  .pn__item:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    background: var(--surface-2);
+  }
+  .pn__item strong {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.2rem, 2.4vw, 1.7rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .pn__item small {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .pn__item--next {
+    text-align: right;
+    justify-items: end;
+  }
+  @media (max-width: 720px) {
+    .pn {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .related {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 1.5rem;
+  }
+</style>

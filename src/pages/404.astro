@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { url } from '../lib/posts';
+---
+
+<BaseLayout title="Lost on the road" noindex>
+  <section class="lost container">
+    <div class="lost__code" aria-hidden="true">404</div>
+    <span class="eyebrow">Off the map</span>
+    <h1 class="display">This trail <em class="accent">leads nowhere.</em></h1>
+    <p class="lead">The page you wanted has wandered off. Happens to the best of us. Let's get you back on a marked path.</p>
+    <div class="lost__cta">
+      <a class="btn btn--primary" href={url()}>Back home <Icon name="arrow-right" size={18} /></a>
+      <a class="btn" href={url('journal/')}>Browse the journal</a>
+      <button class="btn" type="button" data-open-search><Icon name="search" size={18} /> Search</button>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lost {
+    min-height: 100svh;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 1.4rem;
+    text-align: center;
+    padding-top: var(--header-h);
+    position: relative;
+  }
+  .lost__code {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: clamp(14rem, 42vw, 38rem);
+    font-weight: 700;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--line-strong);
+    opacity: 0.55;
+    z-index: -1;
+    user-select: none;
+  }
+  .lost__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    justify-content: center;
+  }
+</style>

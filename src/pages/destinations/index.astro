@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DestinationTile from '../../components/DestinationTile.astro';
+import Subscribe from '../../components/Subscribe.astro';
+import { getPosts, allCountries, siteStats } from '../../lib/posts';
+
+const posts = await getPosts();
+const countries = allCountries(posts);
+const stats = siteStats(posts);
+---
+
+<BaseLayout title="Destinations" description={`${stats.countries} countries and counting: browse every travel story by destination.`}>
+  <section class="page-top container">
+    <div class="head">
+      <span class="eyebrow reveal">Destinations</span>
+      <h1 class="display reveal" style="--d:1">
+        <em class="accent">{stats.countries}</em> countries, one notebook.
+      </h1>
+      <p class="lead reveal" style="--d:2">Pick a country and see every place I have been to there, state by state.</p>
+    </div>
+  </section>
+
+  <section class="container grid-wrap">
+    <div class="grid">
+      {countries.map((c, i) => <DestinationTile name={c.name} code={c.code} posts={c.posts} delay={i % 3} />)}
+    </div>
+  </section>
+
+  <section class="container" style="padding-bottom:clamp(4rem,8vw,7rem)">
+    <Subscribe />
+  </section>
+</BaseLayout>
+
+<style>
+  .head {
+    display: grid;
+    gap: 1.2rem;
+    justify-items: start;
+    margin-bottom: 3rem;
+  }
+  .grid-wrap {
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: clamp(1rem, 2vw, 1.5rem);
+  }
+</style>

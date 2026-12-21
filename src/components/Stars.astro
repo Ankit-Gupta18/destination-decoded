@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  value: number;
+  size?: number;
+  showNumber?: boolean;
+}
+const { value, size = 14, showNumber = false } = Astro.props;
+const label = `${value} out of 5`;
+---
+
+<span class="stars" role="img" aria-label={label}>
+  {
+    [1, 2, 3, 4, 5].map((i) => {
+      // half stars are rendered as a lighter full star
+      const on = value >= i - 0.25;
+      const half = !on && value >= i - 0.75;
+      return <Icon name="star" size={size} class={on ? '' : half ? 'is-half' : 'is-off'} />;
+    })
+  }
+  {showNumber && <span class="rating-num">{value.toFixed(1)}</span>}
+</span>
+
+<style>
+  .stars :global(.is-half) {
+    opacity: 0.5;
+  }
+</style>

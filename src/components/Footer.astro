@@ -1,0 +1,72 @@
+---
+import Icon from './Icon.astro';
+import { SITE } from '../config';
+import { url } from '../lib/posts';
+
+const year = new Date().getFullYear();
+const s = SITE.socials;
+const socials = [
+  { href: s.instagram, icon: 'instagram', label: 'Instagram' },
+  { href: s.youtube, icon: 'youtube', label: 'YouTube' },
+  { href: s.x, icon: 'twitter', label: 'X / Twitter' },
+  { href: s.github, icon: 'github', label: 'GitHub' },
+  { href: s.email ? `mailto:${s.email}` : '', icon: 'mail', label: 'Email' },
+].filter((x) => x.href);
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-about">
+        <a href={url()} class="brand">
+          <span class="brand__mark"><Icon name="compass" size={19} strokeWidth={2} /></span>
+          <span>{SITE.title}</span>
+        </a>
+        <p>{SITE.tagline}. Stories, stays and photographs from the road, written like a diary.</p>
+        <div class="footer-social">
+          {
+            socials.map((x) => (
+              <a class="icon-btn" href={x.href} target="_blank" rel="noopener noreferrer" aria-label={x.label}>
+                <Icon name={x.icon} size={18} />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href={url('journal/')}>All stories</a></li>
+          <li><a href={url('destinations/')}>Destinations</a></li>
+          <li><a href={url('map/')}>World map</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Sections</h4>
+        <ul>
+          <li><a href={url('tech/')}>Tech journal</a></li>
+          <li><a href={url('journal/?q=India')}>India trips</a></li>
+          <li><a href={url('journal/?q=Japan')}>Japan trips</a></li>
+          <li><a href={url('journal/?q=2026')}>2026 archive</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Me</h4>
+        <ul>
+          <li><a href={url('about/')}>About</a></li>
+          <li><a href={url('about/#contact')}>Say hello</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-word" aria-hidden="true">Destination Decoded</div>
+
+  <div class="footer-bottom">
+    <div class="container" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+      <span>© {year} {SITE.author.name}. All photographs and words are mine unless noted.</span>
+      <span>Made with <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a> · Hosted on GitHub Pages</span>
+    </div>
+  </div>
+</footer>

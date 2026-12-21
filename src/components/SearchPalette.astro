@@ -1,0 +1,48 @@
+---
+import Icon from './Icon.astro';
+import { url } from '../lib/posts';
+
+const pages = [
+  { title: 'Journal', subtitle: 'Every story, newest first', href: url('journal/'), icon: 'book-open' },
+  { title: 'Destinations', subtitle: 'Browse by country', href: url('destinations/'), icon: 'globe' },
+  { title: 'World map', subtitle: 'Every route on one map', href: url('map/'), icon: 'map' },
+  { title: 'Tech', subtitle: 'Open source and engineering notes', href: url('tech/'), icon: 'terminal' },
+  { title: 'About', subtitle: 'Who writes this diary', href: url('about/'), icon: 'compass' },
+];
+---
+
+<div
+  class="palette"
+  data-palette
+  data-index={url('search.json')}
+  data-pages={JSON.stringify(pages)}
+  role="dialog"
+  aria-modal="true"
+  aria-label="Search"
+  aria-hidden="true"
+>
+  <div class="palette__panel">
+    <div class="palette__input">
+      <Icon name="search" size={20} />
+      <input
+        type="search"
+        placeholder="Search travel stories, tech notes, places, tags…"
+        aria-label="Search"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-controls="palette-results"
+        aria-expanded="false"
+        autocomplete="off"
+        spellcheck="false"
+        data-palette-input
+      />
+      <kbd>ESC</kbd>
+    </div>
+    <div class="palette__list" data-palette-list role="listbox" id="palette-results"></div>
+    <div class="palette__foot">
+      <span>↑↓ navigate</span>
+      <span>↵ open</span>
+      <span>/ or ⌘K to search anywhere</span>
+    </div>
+  </div>
+</div>

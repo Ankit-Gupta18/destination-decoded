@@ -1,0 +1,63 @@
+---
+/**
+ * Optional comments via GitHub Discussions (giscus.app).
+ * Renders nothing until you fill in `giscus` in src/config.ts.
+ */
+import { SITE } from '../config';
+
+const g = SITE.giscus;
+const enabled = Boolean(g.repo && g.repoId && g.categoryId);
+---
+
+{
+  enabled && (
+    <section class="comments" id="comments" aria-label="Comments">
+      <h2 class="comments__title">Join the conversation</h2>
+      <div
+        data-giscus
+        data-repo={g.repo}
+        data-repo-id={g.repoId}
+        data-category={g.category}
+        data-category-id={g.categoryId}
+      />
+    </section>
+  )
+}
+
+<script>
+      const host = document.querySelector<HTMLElement>('[data-giscus]');
+      if (host) {
+        const theme = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark_dimmed');
+        const s = document.createElement('script');
+        s.src = 'https://giscus.app/client.js';
+        s.async = true;
+        s.crossOrigin = 'anonymous';
+        s.setAttribute('data-repo', host.dataset.repo!);
+        s.setAttribute('data-repo-id', host.dataset.repoId!);
+        s.setAttribute('data-category', host.dataset.category!);
+        s.setAttribute('data-category-id', host.dataset.categoryId!);
+        s.setAttribute('data-mapping', 'pathname');
+        s.setAttribute('data-reactions-enabled', '1');
+        s.setAttribute('data-input-position', 'top');
+        s.setAttribute('data-theme', theme());
+        s.setAttribute('data-lang', 'en');
+        s.setAttribute('data-loading', 'lazy');
+        host.append(s);
+
+        window.addEventListener('themechange', () => {
+          document
+            .querySelector<HTMLIFrameElement>('iframe.giscus-frame')
+            ?.contentWindow?.postMessage({ giscus: { setConfig: { theme: theme() } } }, 'https://giscus.app');
+        });
+      }
+</script>
+
+<style>
+  .comments {
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+  }
+  .comments__title {
+    font-size: 1.8rem;
+    margin-bottom: 1.4rem;
+  }
+</style>

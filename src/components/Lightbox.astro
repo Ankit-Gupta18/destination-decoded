@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+---
+
+<div class="lightbox" data-lightbox-root role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+  <div class="lightbox__bar">
+    <span data-lb-counter>1 / 1</span>
+    <div style="display:flex;gap:.5rem">
+      <button class="icon-btn" type="button" data-lb-zoom aria-label="Toggle zoom"><Icon name="zoom-in" size={18} /></button>
+      <button class="icon-btn" type="button" data-lb-close aria-label="Close viewer"><Icon name="x" size={19} /></button>
+    </div>
+  </div>
+  <div class="lightbox__stage" data-lb-stage>
+    <button class="lightbox__nav lightbox__nav--prev" type="button" data-lb-prev aria-label="Previous photo">
+      <Icon name="chevron-left" size={24} />
+    </button>
+    <img class="lightbox__img" data-lb-img alt="" />
+    <button class="lightbox__nav lightbox__nav--next" type="button" data-lb-next aria-label="Next photo">
+      <Icon name="chevron-right" size={24} />
+    </button>
+  </div>
+  <div class="lightbox__caption" data-lb-caption></div>
+</div>

@@ -1,0 +1,57 @@
+---
+import Icon from './Icon.astro';
+import { SITE } from '../config';
+import { url } from '../lib/posts';
+
+interface Props {
+  hero?: boolean;
+}
+const { hero = false } = Astro.props;
+
+const links = [
+  { href: '', label: 'Home' },
+  { href: 'journal/', label: 'Journal' },
+  { href: 'destinations/', label: 'Destinations' },
+  { href: 'map/', label: 'Map' },
+  { href: 'tech/', label: 'Tech' },
+  { href: 'about/', label: 'About' },
+];
+
+const current = Astro.url.pathname;
+// Home must match exactly, otherwise it would be "active" on every page
+const isActive = (href: string) => (href === '' ? current === url() || current === url('') : current.startsWith(url(href)));
+---
+
+<header class:list={['site-header', { 'site-header--hero': hero }]} data-header>
+  <div class="container header-inner">
+    <a href={url()} class="brand" aria-label={`${SITE.title} home`}>
+      <span class="brand__mark"><Icon name="compass" size={19} strokeWidth={2} /></span>
+      <span>{SITE.title}</span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      {
+        links.map((l) => (
+          <a href={url(l.href)} aria-current={isActive(l.href) ? 'page' : undefined}>
+            {l.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="header-actions">
+      <button class="search-trigger" type="button" data-open-search aria-label="Search the journal">
+        <Icon name="search" size={16} />
+        <span>Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle light / dark theme">
+        <Icon name="moon" size={18} class="icon--moon" />
+        <Icon name="sun" size={18} class="icon--sun" />
+      </button>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-label="Open menu" aria-expanded="false">
+        <Icon name="menu" size={19} />
+      </button>
+    </div>
+  </div>
+</header>

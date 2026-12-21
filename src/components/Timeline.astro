@@ -1,0 +1,152 @@
+---
+import Icon from './Icon.astro';
+import { postUrl, flag, postDates, placeLabel, type Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+  /** how many of the most recent trips are visible before expanding */
+  initial?: number;
+}
+
+const { posts, initial = 4 } = Astro.props;
+const sorted = [...posts].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const hiddenCount = Math.max(0, sorted.length - initial);
+---
+
+<div class="tl" data-timeline data-collapsed="true">
+  <div class="tl__scroll" data-tl-scroll>
+    <ol class="timeline">
+      {
+        sorted.map((p, i) => (
+          <li class:list={[i < initial ? 'reveal' : '']} data-extra={i >= initial ? '' : undefined} style={`--d:${i % 3}`}>
+            <span class="timeline__dot"></span>
+            <a href={postUrl(p)}>
+              <small>{postDates(p)}</small>
+              <strong>{p.data.title}</strong>
+              <span>
+                {p.data.countries.map((c) => flag(c.code)).join(' ')} {placeLabel(p)}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+
+  {
+    hiddenCount > 0 && (
+      <button class="btn tl__toggle" type="button" data-tl-toggle aria-expanded="false">
+        <span data-tl-label data-more={`Show all ${sorted.length} destinations`} data-less="Show fewer">
+          Show all {sorted.length} destinations
+        </span>
+        <Icon name="chevron-down" size={18} />
+      </button>
+    )
+  }
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-timeline]').forEach((root) => {
+    const btn = root.querySelector<HTMLButtonElement>('[data-tl-toggle]');
+    const scroll = root.querySelector<HTMLElement>('[data-tl-scroll]');
+    const label = root.querySelector<HTMLElement>('[data-tl-label]');
+    if (!btn || !scroll || !label) return;
+
+    btn.addEventListener('click', () => {
+      const expanded = root.dataset.collapsed === 'true';
+      root.dataset.collapsed = String(!expanded);
+      btn.setAttribute('aria-expanded', String(expanded));
+      label.textContent = expanded ? label.dataset.less! : label.dataset.more!;
+      if (!expanded) scroll.scrollTop = 0;
+    });
+  });
+</script>
+
+<style>
+  .tl {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+  .tl__scroll {
+    width: 100%;
+    position: relative;
+  }
+  /* expanded: becomes a scrollable panel so the page doesn't grow forever */
+  .tl[data-collapsed='false'] .tl__scroll {
+    max-height: min(62vh, 560px);
+    overflow-y: auto;
+    padding-right: 0.6rem;
+    overscroll-behavior: contain;
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 48px), transparent);
+  }
+  .tl[data-collapsed='true'] [data-extra] {
+    display: none;
+  }
+  .tl__toggle :global(.icon) {
+    transition: transform 0.4s var(--ease);
+  }
+  .tl__toggle[aria-expanded='true'] :global(.icon) {
+    transform: rotate(180deg);
+  }
+  .tl__toggle:hover :global(.icon:last-child) {
+    transform: translateY(2px);
+  }
+  .tl__toggle[aria-expanded='true']:hover :global(.icon:last-child) {
+    transform: rotate(180deg) translateY(2px);
+  }
+
+  .timeline {
+    position: relative;
+    display: grid;
+    gap: 0.4rem;
+    padding-left: 2rem;
+    border-left: 1px solid var(--line-strong);
+    margin-left: 0.4rem;
+  }
+  .timeline li {
+    position: relative;
+  }
+  .timeline__dot {
+    position: absolute;
+    left: -2.45rem;
+    top: 1.6rem;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+    transition: background 0.3s, transform 0.3s;
+  }
+  .timeline li:hover .timeline__dot {
+    background: var(--accent);
+    transform: scale(1.4);
+  }
+  .timeline a {
+    display: grid;
+    gap: 0.2rem;
+    padding: 1.1rem 1.3rem;
+    border-radius: 16px;
+    transition: background 0.25s;
+  }
+  .timeline a:hover {
+    background: var(--surface);
+  }
+  .timeline small {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+  }
+  .timeline strong {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.45rem;
+    letter-spacing: -0.02em;
+  }
+  .timeline span {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>

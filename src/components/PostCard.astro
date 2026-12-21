@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { postUrl, flag, formatDate, tripDays, readingTime, countryLabel, type Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+  variant?: 'default' | 'overlay';
+  delay?: number;
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+}
+
+const { post, variant = 'default', delay = 0, sizes = '(min-width: 900px) 33vw, 100vw', eager = false, class: className = '' } = Astro.props;
+const d = post.data;
+const days = tripDays(post);
+---
+
+<article class:list={['card', `card--${variant}`, 'reveal', className]} style={`--d:${delay}`}>
+  <a class="card__link" href={postUrl(post)} aria-label={`Read: ${d.title}`}></a>
+  <div class="card__media">
+    <Image
+      src={d.cover}
+      alt={d.coverAlt}
+      widths={variant === 'overlay' ? [640, 960, 1400] : [420, 640, 900]}
+      sizes={sizes}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+    <span class="card__badge">
+      {d.countries.map((c) => flag(c.code)).join(' ')}
+      {d.region ? `${d.region}, ${countryLabel(post)}` : countryLabel(post)}
+    </span>
+    {
+      d.comingSoon && (
+        <span class="card__soon">
+          <Icon name="camera" size={12} /> Photos soon
+        </span>
+      )
+    }
+    {
+      !d.comingSoon && d.rating && (
+        <span class="card__rating">
+          <Icon name="star" size={12} /> {d.rating.toFixed(1)}
+        </span>
+      )
+    }
+  </div>
+  <div class="card__body">
+    <div class="meta">
+      <span><Icon name="calendar" size={13} />{formatDate(d.date, 'month')}</span>
+      <span><Icon name="clock" size={13} />{days} {days === 1 ? 'day' : 'days'}</span>
+      {!d.comingSoon && <span><Icon name="book-open" size={13} />{readingTime(post.body)} min</span>}
+    </div>
+    <h3 class="card__title">{d.title}</h3>
+    <p class="card__desc">{variant === 'overlay' ? d.subtitle ?? d.description : d.description}</p>
+    <span class="card__more">{d.comingSoon ? 'See the details' : 'Read the diary'} <Icon name="arrow-up-right" size={16} /></span>
+  </div>
+</article>

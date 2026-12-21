@@ -1,0 +1,82 @@
+---
+import 'leaflet/dist/leaflet.css';
+
+export interface MapStop {
+  name: string;
+  lat: number;
+  lng: number;
+  note?: string;
+}
+export interface MapPost {
+  id: string;
+  title: string;
+  url: string;
+  img: string;
+  place: string;
+  date: string;
+  stops: MapStop[];
+}
+
+interface Props {
+  /** "route": one numbered journey. "all": many trips as pins + faint routes. */
+  mode: 'route' | 'all';
+  stops?: MapStop[];
+  posts?: MapPost[];
+  height?: string;
+  class?: string;
+  label?: string;
+}
+
+const { mode, stops = [], posts = [], height = '520px', class: className = '', label = 'Interactive travel map' } = Astro.props;
+const config = JSON.stringify({ mode, stops, posts });
+---
+
+<div class:list={['travel-map-wrap', className]} style={`--map-h:${height}`}>
+  <div class="travel-map" data-travel-map data-config={config} role="region" aria-label={label}>
+    <noscript><p class="travel-map__fallback">Enable JavaScript to see the interactive map.</p></noscript>
+  </div>
+  <div class="travel-map__hint" data-map-hint>Click the map to enable scroll-zoom</div>
+</div>
+
+<script>
+  import '../scripts/map';
+</script>
+
+<style>
+  .travel-map-wrap {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--bg-2);
+  }
+  .travel-map {
+    height: var(--map-h);
+    width: 100%;
+  }
+  .travel-map__hint {
+    position: absolute;
+    left: 50%;
+    bottom: 1rem;
+    translate: -50% 0;
+    z-index: 500;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--text-dim);
+    pointer-events: none;
+    transition: opacity 0.4s;
+  }
+  .travel-map__hint.is-hidden {
+    opacity: 0;
+  }
+  .travel-map__fallback {
+    padding: 2rem;
+    color: var(--muted);
+  }
+</style>
