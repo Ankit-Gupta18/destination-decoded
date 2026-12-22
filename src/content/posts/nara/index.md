@@ -18,55 +18,55 @@ route:
 tags: [temples, day-trip, wildlife]
 gallery:
   - src: ./trip-gallery/photo-01.jpg
-    alt: "Nara trip photo 1"
-    caption: "Nara frame 1"
+    alt: "Nara Park welcome sign"
+    caption: "Nara Park welcome sign"
   - src: ./trip-gallery/photo-02.jpg
-    alt: "Nara trip photo 2"
-    caption: "Nara frame 2"
+    alt: "Sitting beside deer under a Nara Park tree"
+    caption: "Sitting beside deer under a Nara Park tree"
   - src: ./trip-gallery/photo-03.jpg
-    alt: "Nara trip photo 3"
-    caption: "Nara frame 3"
+    alt: "Deer resting in Nara Park"
+    caption: "Deer resting in Nara Park"
   - src: ./trip-gallery/photo-04.jpg
-    alt: "Nara trip photo 4"
-    caption: "Nara frame 4"
+    alt: "Feeding a deer under the trees in Nara Park"
+    caption: "Feeding a deer under the trees in Nara Park"
   - src: ./trip-gallery/photo-05.jpg
-    alt: "Nara trip photo 5"
-    caption: "Nara frame 5"
+    alt: "Train ride from Kyoto to Nara"
+    caption: "Train ride from Kyoto to Nara"
   - src: ./trip-gallery/photo-06.jpg
-    alt: "Nara trip photo 6"
-    caption: "Nara frame 6"
+    alt: "Close selfie with a deer in Nara"
+    caption: "Close selfie with a deer in Nara"
   - src: ./trip-gallery/photo-07.jpg
-    alt: "Nara trip photo 7"
-    caption: "Nara frame 7"
+    alt: "Selfie outside a Nara temple at night"
+    caption: "Selfie outside a Nara temple at night"
   - src: ./trip-gallery/photo-08.jpg
-    alt: "Nara trip photo 8"
-    caption: "Nara frame 8"
+    alt: "Group photo at a red Nara shrine gate"
+    caption: "Group photo at a red Nara shrine gate"
   - src: ./trip-gallery/photo-09.jpg
-    alt: "Nara trip photo 9"
-    caption: "Nara frame 9"
+    alt: "Stone lantern path at Kasuga Taisha"
+    caption: "Stone lantern path at Kasuga Taisha"
   - src: ./trip-gallery/photo-10.jpg
-    alt: "Nara trip photo 10"
-    caption: "Nara frame 10"
+    alt: "Kimono Forest pillars glowing at night"
+    caption: "Kimono Forest pillars glowing at night"
   - src: ./trip-gallery/photo-11.jpg
-    alt: "Nara trip photo 11"
-    caption: "Nara frame 11"
+    alt: "Walking through Kimono Forest at night"
+    caption: "Walking through Kimono Forest at night"
   - src: ./trip-gallery/photo-12.jpg
-    alt: "Nara trip photo 12"
-    caption: "Nara frame 12"
+    alt: "Selfie at the glowing Kimono Forest"
+    caption: "Selfie at the glowing Kimono Forest"
   - src: ./trip-gallery/photo-13.jpg
-    alt: "Nara trip photo 13"
-    caption: "Nara frame 13"
+    alt: "Feeding resting deer under Nara Park trees"
+    caption: "Feeding resting deer under Nara Park trees"
   - src: ./trip-gallery/photo-14.jpg
-    alt: "Nara trip photo 14"
-    caption: "Nara frame 14"
+    alt: "Kimono Forest evening after returning to Kyoto"
+    caption: "Kimono Forest evening after returning to Kyoto"
 ---
 Nara was a day trip from Kyoto, and it gave the Japan trip one of its most relaxed days. We started with Nara Park, and the deer were everywhere: walking between tourists, sitting near paths, waiting for crackers and bowing in their funny, polite way. It made the whole city feel gentle and playful.
 
-![Deer resting at Nara Park](./trip-gallery/photo-01.jpg "Nara Park deer")
+![Nara Park welcome sign](./trip-gallery/photo-01.jpg "Nara Park welcome sign")
 
 From the park we went to Todai-ji. The scale of the temple was impressive, and the Great Buddha inside made the stop feel important beyond just sightseeing. After that we continued towards Kasuga Taisha and Kofuku-ji, moving slowly through temple grounds, stone lanterns and tree-lined paths.
 
-![Temple gate and historic architecture in Nara](./trip-gallery/photo-04.jpg "Temple walk in Nara")
+![Feeding a deer under the trees in Nara Park](./trip-gallery/photo-04.jpg "Feeding a deer under the trees in Nara Park")
 
 Nara is not as loud as Tokyo or Osaka, and that is exactly what made it nice. It felt like a city made for walking, pausing and watching small details.
 
@@ -76,11 +76,19 @@ Later we explored Naramachi, the old merchant district. It had narrow streets, o
 
 After returning to Kyoto at night, we went to Kimono Forest. The lit fabric pillars looked beautiful and added one final colorful stop to the day. It was a nice way to connect the Nara day trip back into the Kyoto night.
 
-![Lit Kimono Forest pillars at night in Kyoto](./trip-gallery/photo-12.jpg "Kimono Forest after Nara")
+![Selfie at the glowing Kimono Forest](./trip-gallery/photo-12.jpg "Selfie at the glowing Kimono Forest")
 
 ## What Stayed With Me
 
 Nara was memorable because it slowed the trip down. Feeding and watching the deer made the day playful, but the temples kept it peaceful. It was a good reminder that day trips do not need to be packed from morning to night; sometimes walking through parks and old streets is enough.
+
+Nara was a day trip, but it had a very different pace from Kyoto. The deer made the first half playful, while the temples slowly shifted the day into something quieter and older.
+
+![Deer resting in Nara Park](./trip-gallery/photo-03.jpg "Deer resting in Nara Park")
+
+Returning to Kyoto and ending near Kimono Forest gave the day a colorful finish, almost like a small second chapter after the Nara temple circuit.
+
+![Selfie at the glowing Kimono Forest](./trip-gallery/photo-12.jpg "Selfie at the glowing Kimono Forest")
 
 ## Where I Stayed
 

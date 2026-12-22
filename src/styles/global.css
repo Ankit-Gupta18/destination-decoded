@@ -1148,6 +1148,8 @@ a.chip:hover {
 .palette.is-open {
   opacity: 1;
   visibility: visible;
+  /* become focusable immediately: a fading-in "visibility" would reject input.focus() */
+  transition: opacity 0.25s, visibility 0s;
 }
 .palette__panel {
   width: min(680px, 100%);

@@ -20,134 +20,134 @@ route:
 tags: [snow, friends, mountains]
 gallery:
   - src: ./trip-gallery/photo-01.jpg
-    alt: "Manali trip photo 1"
-    caption: "Manali winter frame 1"
+    alt: "Overnight bus ride to Manali with friends"
+    caption: "Overnight bus ride to Manali with friends"
   - src: ./trip-gallery/photo-02.jpg
-    alt: "Manali trip photo 2"
-    caption: "Manali winter frame 2"
+    alt: "Snowy mountain approach near Manali"
+    caption: "Snowy mountain approach near Manali"
   - src: ./trip-gallery/photo-03.jpg
-    alt: "Manali trip photo 3"
-    caption: "Manali winter frame 3"
+    alt: "Friends looking out towards snowy Manali peaks"
+    caption: "Friends looking out towards snowy Manali peaks"
   - src: ./trip-gallery/photo-04.jpg
-    alt: "Manali trip photo 4"
-    caption: "Manali winter frame 4"
+    alt: "Taxi selfie after reaching Manali"
+    caption: "Taxi selfie after reaching Manali"
   - src: ./trip-gallery/photo-05.jpg
-    alt: "Manali trip photo 5"
-    caption: "Manali winter frame 5"
+    alt: "Cedar forest portrait near Hadimba Temple"
+    caption: "Cedar forest portrait near Hadimba Temple"
   - src: ./trip-gallery/photo-06.jpg
-    alt: "Manali trip photo 6"
-    caption: "Manali winter frame 6"
+    alt: "Friends walking among cedar trees in Manali"
+    caption: "Friends walking among cedar trees in Manali"
   - src: ./trip-gallery/photo-07.jpg
-    alt: "Manali trip photo 7"
-    caption: "Manali winter frame 7"
+    alt: "Two friends posing in the Manali cedar forest"
+    caption: "Two friends posing in the Manali cedar forest"
   - src: ./trip-gallery/photo-08.jpg
-    alt: "Manali trip photo 8"
-    caption: "Manali winter frame 8"
+    alt: "Forest portrait during local Manali sightseeing"
+    caption: "Forest portrait during local Manali sightseeing"
   - src: ./trip-gallery/photo-09.jpg
-    alt: "Manali trip photo 9"
-    caption: "Manali winter frame 9"
+    alt: "Friends resting near a snowy stream in Manali"
+    caption: "Friends resting near a snowy stream in Manali"
   - src: ./trip-gallery/photo-10.jpg
-    alt: "Manali trip photo 10"
-    caption: "Manali winter frame 10"
+    alt: "Local Manali moment beside the rocky stream"
+    caption: "Local Manali moment beside the rocky stream"
   - src: ./trip-gallery/photo-11.jpg
-    alt: "Manali trip photo 11"
-    caption: "Manali winter frame 11"
+    alt: "Portrait beside the Manali mountain stream"
+    caption: "Portrait beside the Manali mountain stream"
   - src: ./trip-gallery/photo-12.jpg
-    alt: "Manali trip photo 12"
-    caption: "Manali winter frame 12"
+    alt: "Group selfie near the Manali stream"
+    caption: "Group selfie near the Manali stream"
   - src: ./trip-gallery/photo-13.jpg
-    alt: "Manali trip photo 13"
-    caption: "Manali winter frame 13"
+    alt: "Mall Road evening in Manali"
+    caption: "Mall Road evening in Manali"
   - src: ./trip-gallery/photo-14.jpg
-    alt: "Manali trip photo 14"
-    caption: "Manali winter frame 14"
+    alt: "UNO game back at the Manali hotel"
+    caption: "UNO game back at the Manali hotel"
   - src: ./trip-gallery/photo-15.jpg
-    alt: "Manali trip photo 15"
-    caption: "Manali winter frame 15"
+    alt: "Night mountain view from the Manali stay"
+    caption: "Night mountain view from the Manali stay"
   - src: ./trip-gallery/photo-16.jpg
-    alt: "Manali trip photo 16"
-    caption: "Manali winter frame 16"
+    alt: "Winter mirror selfie before heading out in Manali"
+    caption: "Winter mirror selfie before heading out in Manali"
   - src: ./trip-gallery/photo-17.jpg
-    alt: "Manali trip photo 17"
-    caption: "Manali winter frame 17"
+    alt: "Blue-hour valley view from Manali"
+    caption: "Blue-hour valley view from Manali"
   - src: ./trip-gallery/photo-18.jpg
-    alt: "Manali trip photo 18"
-    caption: "Manali winter frame 18"
+    alt: "Looking out at the mountains from the Manali stay"
+    caption: "Looking out at the mountains from the Manali stay"
   - src: ./trip-gallery/photo-19.jpg
-    alt: "Manali trip photo 19"
-    caption: "Manali winter frame 19"
+    alt: "Friends sitting in the snow near Solang Valley"
+    caption: "Friends sitting in the snow near Solang Valley"
   - src: ./trip-gallery/photo-20.jpg
-    alt: "Manali trip photo 20"
-    caption: "Manali winter frame 20"
+    alt: "Snow-suit selfie near Solang Valley"
+    caption: "Snow-suit selfie near Solang Valley"
   - src: ./trip-gallery/photo-21.jpg
-    alt: "Manali trip photo 21"
-    caption: "Manali winter frame 21"
+    alt: "Snowy mountain pose near the Atal Tunnel side"
+    caption: "Snowy mountain pose near the Atal Tunnel side"
   - src: ./trip-gallery/photo-22.jpg
-    alt: "Manali trip photo 22"
-    caption: "Manali winter frame 22"
+    alt: "Friends in snow near Solang Valley"
+    caption: "Friends in snow near Solang Valley"
   - src: ./trip-gallery/photo-23.jpg
-    alt: "Manali trip photo 23"
-    caption: "Manali winter frame 23"
+    alt: "Snowman moment near Solang Valley"
+    caption: "Snowman moment near Solang Valley"
   - src: ./trip-gallery/photo-24.jpg
-    alt: "Manali trip photo 24"
-    caption: "Manali winter frame 24"
+    alt: "Snowy pine slopes on the Atal Tunnel road"
+    caption: "Snowy pine slopes on the Atal Tunnel road"
   - src: ./trip-gallery/photo-25.jpg
-    alt: "Manali trip photo 25"
-    caption: "Manali winter frame 25"
+    alt: "Hotel room balcony with snow-capped mountain view"
+    caption: "Hotel room balcony with snow-capped mountain view"
   - src: ./trip-gallery/photo-26.jpg
-    alt: "Manali trip photo 26"
-    caption: "Manali winter frame 26"
+    alt: "Small snowman made near Solang Valley"
+    caption: "Small snowman made near Solang Valley"
   - src: ./trip-gallery/photo-27.jpg
-    alt: "Manali trip photo 27"
-    caption: "Manali winter frame 27"
+    alt: "Posing with the snowman near Solang Valley"
+    caption: "Posing with the snowman near Solang Valley"
   - src: ./trip-gallery/photo-28.jpg
-    alt: "Manali trip photo 28"
-    caption: "Manali winter frame 28"
+    alt: "Friends posing in the snow-point side near Solang"
+    caption: "Friends posing in the snow-point side near Solang"
   - src: ./trip-gallery/photo-29.jpg
-    alt: "Manali trip photo 29"
-    caption: "Manali winter frame 29"
+    alt: "Bridge crossing on the Kullu-Naggar side"
+    caption: "Bridge crossing on the Kullu-Naggar side"
   - src: ./trip-gallery/photo-30.jpg
-    alt: "Manali trip photo 30"
-    caption: "Manali winter frame 30"
+    alt: "Riverside portrait near Kullu"
+    caption: "Riverside portrait near Kullu"
   - src: ./trip-gallery/photo-31.jpg
-    alt: "Manali trip photo 31"
-    caption: "Manali winter frame 31"
+    alt: "Looking across the river valley near Kullu"
+    caption: "Looking across the river valley near Kullu"
   - src: ./trip-gallery/photo-32.jpg
-    alt: "Manali trip photo 32"
-    caption: "Manali winter frame 32"
+    alt: "Rocky riverbed stop near Kullu"
+    caption: "Rocky riverbed stop near Kullu"
   - src: ./trip-gallery/photo-33.jpg
-    alt: "Manali trip photo 33"
-    caption: "Manali winter frame 33"
+    alt: "Friends at the Kullu rafting point"
+    caption: "Friends at the Kullu rafting point"
   - src: ./trip-gallery/photo-34.jpg
-    alt: "Manali trip photo 34"
-    caption: "Manali winter frame 34"
+    alt: "Playful riverside photo near Kullu"
+    caption: "Playful riverside photo near Kullu"
   - src: ./trip-gallery/photo-35.jpg
-    alt: "Manali trip photo 35"
-    caption: "Manali winter frame 35"
+    alt: "River rafting point near Kullu"
+    caption: "River rafting point near Kullu"
   - src: ./trip-gallery/photo-36.jpg
-    alt: "Manali trip photo 36"
-    caption: "Manali winter frame 36"
+    alt: "Maggi stop by the Kullu riverside"
+    caption: "Maggi stop by the Kullu riverside"
   - src: ./trip-gallery/photo-37.jpg
-    alt: "Manali trip photo 37"
-    caption: "Manali winter frame 37"
+    alt: "Naggar Castle arch with mountain view"
+    caption: "Naggar Castle arch with mountain view"
   - src: ./trip-gallery/photo-38.jpg
-    alt: "Manali trip photo 38"
-    caption: "Manali winter frame 38"
+    alt: "Mall Road night walk in Manali"
+    caption: "Mall Road night walk in Manali"
   - src: ./trip-gallery/photo-39.jpg
-    alt: "Manali trip photo 39"
-    caption: "Manali winter frame 39"
+    alt: "Night view of valley lights from the hills"
+    caption: "Night view of valley lights from the hills"
   - src: ./trip-gallery/photo-40.jpg
-    alt: "Manali trip photo 40"
-    caption: "Manali winter frame 40"
+    alt: "Phone showing minus seven degrees near the snow point"
+    caption: "Phone showing minus seven degrees near the snow point"
   - src: ./trip-gallery/photo-41.jpg
-    alt: "manali trip photo 41"
-    caption: "Manali winter frame 41"
+    alt: "Dusk river valley on the return route"
+    caption: "Dusk river valley on the return route"
 ---
 This was a quick winter escape to Manali with my friends Vikas and Sumit. We did not want a complicated plan; we just wanted mountains, snow, a few local places, and enough time to enjoy the cold without rushing through every stop. The bus ride itself already put us in trip mode, with sleepy faces, jokes, and that feeling of leaving Delhi behind for the mountains.
 
 After reaching Manali, we checked in at Hotel Skyline View and started with local Manali. Hadimba Devi Temple was our first proper stop. The cedar forest around the temple made it feel peaceful even with tourists around. From there we moved through the usual local circuit: Vashisht Temple, Van Vihar, the Tibetan Monastery, Mall Road and Club House. It was an easy first day, more about walking, eating, and getting used to the cold.
 
-![Friends walking among tall trees in local Manali](./trip-gallery/photo-06.jpg "Local Manali with friends")
+![Friends walking among cedar trees in Manali](./trip-gallery/photo-06.jpg "Friends walking among cedar trees in Manali")
 
 Mall Road in the evening had the usual mountain-town energy: warm food stalls, winter jackets, people shopping, and the smell of coffee and momos from every side. We ended the day without trying to overdo it, because the next day was meant for snow.
 
@@ -155,23 +155,31 @@ Mall Road in the evening had the usual mountain-town energy: warm food stalls, w
 
 Day two was the real winter day. We went towards Solang Valley and then further towards the Atal Tunnel side. The temperature dropped sharply, around -7 degrees, and the entire landscape turned white. There were snow walls, white slopes, frozen patches and mountains visible in almost every direction. It felt like standing inside a 360-degree snow panorama.
 
-![Snow-covered valley near Solang and Atal Tunnel](./trip-gallery/photo-22.jpg "White mountains near Atal Tunnel")
+![Friends in snow near Solang Valley](./trip-gallery/photo-22.jpg "Friends in snow near Solang Valley")
 
 We spent a good amount of time at the snow point. The funniest part was making a snowman together, clicking photos around it, and behaving like kids for a while. The cold was intense, but the excitement made it easy to ignore numb fingers for some time. Those photos with the red and blue snow suits are the exact memory of this day: friends, snow, and complete chaos in the best way.
 
-![A small snowman made near Solang Valley](./trip-gallery/photo-31.jpg "Our snowman moment")
+![Small snowman made near Solang Valley](./trip-gallery/photo-26.jpg "Small snowman made near Solang Valley")
 
 ## Kullu And Naggar Castle
 
 On the third day we kept it lighter. We went towards Kullu and Naggar Castle. There was a river rafting point on the way, though we did not do rafting. Even without rafting, the river stretch was scenic enough for a quick stop. Naggar Castle had old Himachali architecture, wooden balconies and mountain views. We spent some time there, and there was also a shoot happening around Kullu Fort, which made the stop unexpectedly interesting.
 
-![River view near Kullu on the way from Manali](./trip-gallery/photo-35.jpg "Kullu riverside stop")
+![River rafting point near Kullu](./trip-gallery/photo-35.jpg "River rafting point near Kullu")
 
 By evening, the trip had done what it needed to do: gave us snow, views, random friend moments, and a short break from routine. We took the bus back to Delhi with tired legs and a lot of photos.
 
 ## What Stayed With Me
 
 The best part of Manali was travelling with friends when the weather itself became the main attraction. The local temples and Mall Road gave us the classic Manali feel, but the snow day made the trip memorable. Even the small moments, bargaining for snow gear, warming hands after photos, and laughing while making the snowman, became part of the story.
+
+What made Manali fun was the mix of proper sightseeing and complete friend-trip chaos. One minute we were walking quietly through cedar trees, and the next we were laughing in snow gear, bargaining for gloves, or trying to take one decent group photo before someone slipped.
+
+![Local Manali moment beside the rocky stream](./trip-gallery/photo-10.jpg "Local Manali moment beside the rocky stream")
+
+The snow day had the loudest memories, but the roads between places were also beautiful: white slopes, sharp cold air, and mountain views appearing whenever the clouds moved.
+
+![Friends posing in the snow-point side near Solang](./trip-gallery/photo-28.jpg "Friends posing in the snow-point side near Solang")
 
 ## Where I Stayed
 

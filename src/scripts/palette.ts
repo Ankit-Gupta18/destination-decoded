@@ -135,6 +135,10 @@ if (root) {
     input.value = '';
     compute();
     input.focus();
+    // safety net: if the browser ignored the first focus, retry once the dialog has painted
+    requestAnimationFrame(() => {
+      if (isOpen() && document.activeElement !== input) input.focus();
+    });
     await loadIndex();
     compute();
   }

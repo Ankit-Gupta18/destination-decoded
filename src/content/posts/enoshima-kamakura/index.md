@@ -17,20 +17,20 @@ route:
 tags: [coast, temples, day-trip]
 gallery:
   - src: ./trip-gallery/photo-01.jpg
-    alt: "Enoshima And Kamakura trip photo 1"
-    caption: "Enoshima and Kamakura frame 1"
+    alt: "The Great Buddha at Kotoku-in in Kamakura"
+    caption: "The Great Buddha at Kotoku-in in Kamakura"
   - src: ./trip-gallery/photo-02.jpg
-    alt: "Enoshima And Kamakura trip photo 2"
-    caption: "Enoshima and Kamakura frame 2"
+    alt: "Kamakura temples, streets and Great Buddha stops"
+    caption: "Kamakura temples, streets and Great Buddha stops"
   - src: ./trip-gallery/photo-03.jpg
-    alt: "Enoshima And Kamakura trip photo 3"
-    caption: "Enoshima and Kamakura frame 3"
+    alt: "Golden sunset over the water near Enoshima"
+    caption: "Golden sunset over the water near Enoshima"
   - src: ./trip-gallery/photo-04.jpg
-    alt: "Enoshima And Kamakura trip photo 4"
-    caption: "Enoshima and Kamakura frame 4"
+    alt: "Enoshima coast, island walk and sea views"
+    caption: "Enoshima coast, island walk and sea views"
   - src: ./trip-gallery/photo-05.jpg
-    alt: "Enoshima And Kamakura trip photo 5"
-    caption: "Enoshima and Kamakura frame 5"
+    alt: "3D cat billboard in Shinjuku after returning to Tokyo"
+    caption: "3D cat billboard in Shinjuku after returning to Tokyo"
 ---
 Enoshima and Kamakura was our coastal day trip from Tokyo. After many days of big cities, temples, trains and shopping streets, this day felt like a nice mix of history and sea views. Kamakura has an old-town calm, and Enoshima brings the coastal side of Japan into the same trip.
 
@@ -51,6 +51,14 @@ It was a simple but satisfying day: famous stops, temple walks, sea views and a 
 ## What Stayed With Me
 
 Enoshima and Kamakura gave the trip a calm coastal ending. The Great Buddha and temple walks brought the history, while Enoshima added sea breeze and sunset. After many city days, ending near the water made this chapter feel peaceful and easy to remember.
+
+Kamakura and Enoshima gave the Tokyo side of the trip a coastal break. Temples and old streets made the first half calm, and the sea air near Enoshima changed the whole mood by evening.
+
+![The Great Buddha at Kotoku-in in Kamakura](./trip-gallery/photo-01.jpg "Great Buddha of Kamakura")
+
+The best part was how easy it felt to move from shrine and temple spaces to open coastal views in the same day.
+
+![Golden sunset over the water near Enoshima](./trip-gallery/photo-03.jpg "Enoshima coastal sunset")
 
 ## Where I Stayed
 
