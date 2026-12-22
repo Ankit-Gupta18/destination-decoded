@@ -1,20 +1,114 @@
 ---
 title: "Jibhi"
-subtitle: "The full story is on its way"
-description: "Jibhi, Himachal Pradesh. The full story, photos and tips from this trip are on their way."
+subtitle: "Shoja sunsets, hidden waterfalls and a Tirthan Valley finish"
+description: "A three-day Himachal escape through Shoja, Raghupur Fort, Jibhi Waterfall, Mini Thailand and Tirthan Valley."
 date: 2024-11-02
 endDate: 2024-11-04
 cover: ./cover.jpg
-coverAlt: "Pine forest and snow peaks of the Great Himalayan National Park"
+coverAlt: "Golden sunset from Raghupur Fort near Jibhi"
 region: Himachal Pradesh
-comingSoon: true
 featured: false
 countries:
   - { name: India, code: IN }
 route:
-  - { name: Jibhi, lat: 31.5933, lng: 77.3556 }
-tags: [mountains, nature, slow-travel]
+  - { name: "Shoja", lat: 31.586, lng: 77.379 }
+  - { name: "Raghupur Fort", lat: 31.586, lng: 77.355 }
+  - { name: "Jibhi", lat: 31.604, lng: 77.348 }
+  - { name: "Mini Thailand", lat: 31.607, lng: 77.35 }
+  - { name: "Tirthan Valley", lat: 31.641, lng: 77.414 }
+  - { name: "Chhoie Waterfall", lat: 31.644, lng: 77.42 }
+tags: [mountains, trekking, waterfalls]
+gallery:
+  - src: ./trip-gallery/photo-01.jpg
+    alt: "Jibhi trip photo 1"
+    caption: "Jibhi and Tirthan frame 1"
+  - src: ./trip-gallery/photo-02.jpg
+    alt: "Jibhi trip photo 2"
+    caption: "Jibhi and Tirthan frame 2"
+  - src: ./trip-gallery/photo-03.jpg
+    alt: "Jibhi trip photo 3"
+    caption: "Jibhi and Tirthan frame 3"
+  - src: ./trip-gallery/photo-04.jpg
+    alt: "Jibhi trip photo 4"
+    caption: "Jibhi and Tirthan frame 4"
+  - src: ./trip-gallery/photo-05.jpg
+    alt: "Jibhi trip photo 5"
+    caption: "Jibhi and Tirthan frame 5"
+  - src: ./trip-gallery/photo-06.jpg
+    alt: "Jibhi trip photo 6"
+    caption: "Jibhi and Tirthan frame 6"
+  - src: ./trip-gallery/photo-07.jpg
+    alt: "Jibhi trip photo 7"
+    caption: "Jibhi and Tirthan frame 7"
+  - src: ./trip-gallery/photo-08.jpg
+    alt: "Jibhi trip photo 8"
+    caption: "Jibhi and Tirthan frame 8"
+  - src: ./trip-gallery/photo-09.jpg
+    alt: "Jibhi trip photo 9"
+    caption: "Jibhi and Tirthan frame 9"
+  - src: ./trip-gallery/photo-10.jpg
+    alt: "Jibhi trip photo 10"
+    caption: "Jibhi and Tirthan frame 10"
+  - src: ./trip-gallery/photo-11.jpg
+    alt: "Jibhi trip photo 11"
+    caption: "Jibhi and Tirthan frame 11"
+  - src: ./trip-gallery/photo-12.jpg
+    alt: "Jibhi trip photo 12"
+    caption: "Jibhi and Tirthan frame 12"
+  - src: ./trip-gallery/photo-13.jpg
+    alt: "Jibhi trip photo 13"
+    caption: "Jibhi and Tirthan frame 13"
+  - src: ./trip-gallery/photo-14.jpg
+    alt: "Jibhi trip photo 14"
+    caption: "Jibhi and Tirthan frame 14"
+  - src: ./trip-gallery/photo-15.jpg
+    alt: "Jibhi trip photo 15"
+    caption: "Jibhi and Tirthan frame 15"
+  - src: ./trip-gallery/photo-16.jpg
+    alt: "Jibhi trip photo 16"
+    caption: "Jibhi and Tirthan frame 16"
+  - src: ./trip-gallery/photo-17.jpg
+    alt: "Jibhi trip photo 17"
+    caption: "Jibhi and Tirthan frame 17"
+  - src: ./trip-gallery/photo-18.jpg
+    alt: "Jibhi trip photo 18"
+    caption: "Jibhi and Tirthan frame 18"
+  - src: ./trip-gallery/photo-19.jpg
+    alt: "Jibhi trip photo 19"
+    caption: "Jibhi and Tirthan frame 19"
 ---
+We reached Shoja around noon after a surprisingly smooth Zingbus ride from Delhi. The plan was simple: keep the bags at The Hosteller Shoja, eat something warm, and use the first afternoon for the one place that had been sitting at the top of my mind, Raghupur Fort. The stay itself had that wooden Himachal calm, with big windows, mountain slopes outside, and the kind of silence that makes you immediately forget the bus journey.
 
-<!-- Write the Jibhi story here (plain Markdown). Add photos to this folder and replace cover.jpg.
-     When it is ready, delete the "comingSoon: true" line above. Everything else on the site updates by itself. -->
+By 1 PM we were on a ride towards the Raghupur Fort trail. The trek was not too long, but it had everything I like about mountain walks: open meadows, slow climbs, changing light, and long ridgelines that kept appearing whenever the trees opened up. Near the top, the whole valley spread out in layers. We stayed there for the sunset, and it became the highlight of the first day: golden light on the grass, cold air, and the mountains slowly turning blue in the distance.
+
+![Sunset over the layered mountains near Raghupur Fort](./trip-gallery/photo-07.jpg "Raghupur Fort sunset")
+
+We came back to the hotel around 7 PM, tired in the best way. Dinner was at the stay, and after the early morning travel and the trek, the rest of the night was just warm food, a quiet room, and sleep.
+
+## Jibhi Waterfall And Mini Thailand
+
+The next morning started slowly at Shoja, with the valley visible right from the stay. After breakfast, we went down towards Jibhi. The village has a very different mood from Shoja: more cafes, bridges, small houses, and that soft river sound in the background. Jibhi Waterfall was our first proper stop. The walk to the waterfall was short and green, and the place had that classic Himachal postcard feel with wooden railings, wet rocks and a thin stream falling through the forest.
+
+![Wooden bridge on the walk to Jibhi Waterfall](./trip-gallery/photo-14.jpg "On the Jibhi Waterfall trail")
+
+After that we went to Mini Thailand, also called Kulhi Katandi. It is not a big tourist monument, but it is a very fun natural pocket: rocks forming a narrow opening, clear green water below, and a hidden-canyon feel. We spent some quiet time there before continuing through Jibhi Village and stopping near the Pushpabhadra River. That short river stop was one of those small breaks that does not need much planning, just sitting by the water and letting the trip slow down.
+
+![Clear green water and rocks at Mini Thailand in Jibhi](./trip-gallery/photo-17.jpg "Mini Thailand, Jibhi")
+
+## Tirthan Valley Before The Bus Back
+
+On the last day we took a cab towards Tirthan Valley for sightseeing before returning to Delhi. The main plan was Chhoie Waterfall. The trek had a little climb and a lot of forest, and the waterfall felt more raw than Jibhi Waterfall. We spent some time there, clicking photos, resting near the rocks, and enjoying the colder spray of the water.
+
+![Chhoie Waterfall in Tirthan Valley](./trip-gallery/photo-19.jpg "Chhoie Waterfall")
+
+After Chhoie, we went towards the Great Himalayan National Park side and took in the valley views before heading back to the bus stop. It was a compact trip, but it had a proper Himachal rhythm: a fort sunset, forest waterfalls, village walks and a final valley drive.
+
+## What Stayed With Me
+
+What I liked most about Jibhi was how the trip moved between open mountain views and small forest pockets. Raghupur Fort gave the wide, cinematic side of Himachal, while Mini Thailand and the waterfalls felt hidden and close to nature. It never felt like a checklist trip; it felt like three different moods packed into a short mountain break.
+
+## Where I Stayed
+
+We stayed at The Hosteller Shoja. It worked well for this itinerary because Shoja was peaceful, close enough for Raghupur Fort, and still easy to connect with Jibhi and Tirthan Valley by cab.
+
+## Trip Gallery

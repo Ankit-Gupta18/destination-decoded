@@ -60,7 +60,7 @@ export const SITE = {
     },
     {
       q: 'How are the numbers on the home page worked out?',
-      a: 'Days on the road counts each calendar day once, even when two trips overlap. Kilometres are straight-line distances from one stop to the next in date order, so the real distance is higher. States and prefectures are the distinct regions I have visited.',
+      a: 'Countries and states come from each post metadata. Cities are the main travel-story destinations. Places visited are the detailed route stops. Days on the road counts each calendar day once, and kilometres are straight-line distances from one stop to the next in date order.',
     },
     {
       q: 'What is the Tech tab?',

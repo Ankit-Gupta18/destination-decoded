@@ -4,7 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 import TravelMap from '../../components/TravelMap.astro';
 import Icon from '../../components/Icon.astro';
-import { getPosts, allCountries, slugify, flag, uniqueDays, regionsOf, travelKm, postUrl, formatDate, url } from '../../lib/posts';
+import { getPosts, allCountries, slugify, flag, uniqueDays, regionsOf, travelKm, postUrl, formatDate, url, postCityStops } from '../../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -28,7 +28,7 @@ const mapPosts = await Promise.all(
     img: (await getImage({ src: p.data.cover, width: 480, format: 'webp' })).src,
     place: country.name,
     date: formatDate(p.data.date, 'month'),
-    stops: p.data.route.filter(() => true),
+    stops: postCityStops(p),
   })),
 );
 const hasRoutes = mapPosts.some((p) => p.stops.length);

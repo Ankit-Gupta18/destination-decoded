@@ -3,7 +3,7 @@ import { getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TravelMap from '../components/TravelMap.astro';
 import Icon from '../components/Icon.astro';
-import { getPosts, postUrl, countryLabel, formatDate, siteStats, flag } from '../lib/posts';
+import { getPosts, postUrl, countryLabel, formatDate, siteStats, flag, postCityStops } from '../lib/posts';
 
 const posts = await getPosts();
 const stats = siteStats(posts);
@@ -16,18 +16,18 @@ const mapPosts = await Promise.all(
     place: p.data.region ? `${p.data.region}, ${countryLabel(p)}` : countryLabel(p),
     date: formatDate(p.data.date, 'month'),
     flags: p.data.countries.map((c) => flag(c.code)).join(' '),
-    stops: p.data.route,
+    stops: postCityStops(p),
   })),
 );
 ---
 
-<BaseLayout title="World map" description="Every place I have been to, pinned on one interactive map.">
+<BaseLayout title="World map" description="Every city I have been to, pinned on one interactive map.">
   <section class="page-top container">
     <div class="head">
       <span class="eyebrow reveal">World map</span>
       <h1 class="display reveal" style="--d:1">The whole <em class="accent">footprint.</em></h1>
       <p class="lead reveal" style="--d:2">
-        {stats.countries} countries, {stats.regions} states and prefectures, {stats.places} places. Hover or focus a place to light it up, click to fly there.
+        {stats.countries} countries, {stats.regions} states and prefectures, {stats.cities} cities. Hover or focus a city to light it up, click to fly there.
       </p>
     </div>
   </section>

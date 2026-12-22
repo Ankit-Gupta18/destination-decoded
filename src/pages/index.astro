@@ -8,16 +8,19 @@ import Timeline from '../components/Timeline.astro';
 import Icon from '../components/Icon.astro';
 import { SITE } from '../config';
 import {
-  getPosts, url, postUrl, flag, countryLabel, siteStats, formatDate, placeLabel, postDates,
+  getPosts, url, postUrl, flag, countryLabel, siteStats, formatDate, placeLabel, postDates, postCityStops,
 } from '../lib/posts';
 
 const posts = await getPosts();
 const latest = posts[0];
 const stats = siteStats(posts);
 
-// hero slideshow: featured stories first, topped up with the newest ones
+// hero slideshow: Tokyo and Kyoto first, then featured stories topped up with the newest ones
 const featured = posts.filter((p) => p.data.featured);
-const slides = [...featured, ...posts.filter((p) => !p.data.featured)].slice(0, 4);
+const heroFirstIds = ['tokyo', 'kyoto'];
+const heroFirst = heroFirstIds.map((id) => posts.find((p) => p.id === id)).filter((p): p is (typeof posts)[number] => Boolean(p));
+const heroFirstSet = new Set(heroFirst.map((p) => p.id));
+const slides = [...heroFirst, ...featured.filter((p) => !heroFirstSet.has(p.id)), ...posts.filter((p) => !p.data.featured && !heroFirstSet.has(p.id))].slice(0, 4);
 
 const grid = posts.slice(0, 5);
 
@@ -30,7 +33,7 @@ const mapPosts = await Promise.all(
     img: (await getImage({ src: p.data.cover, width: 480, format: 'webp' })).src,
     place: p.data.region ? `${p.data.region}, ${countryLabel(p)}` : countryLabel(p),
     date: formatDate(p.data.date, 'month'),
-    stops: p.data.route,
+    stops: postCityStops(p),
   })),
 );
 
@@ -50,7 +53,7 @@ const lastStop = latest.data.route[latest.data.route.length - 1];
     <div class="hero__slides" aria-hidden="true">
       {
         slides.map((p, i) => (
-          <div class:list={['hero__slide', { 'is-active': i === 0 }]} data-slide>
+          <div class:list={['hero__slide', { 'is-active': i === 0, 'hero__slide--fit': p.id === 'kyoto' }]} data-slide>
             <Image
               src={p.data.heroImage ?? p.data.cover}
               alt=""
@@ -68,10 +71,6 @@ const lastStop = latest.data.route[latest.data.route.length - 1];
 
     <div class="container hero__content">
       <div class="hero__text">
-        <span class="hero__pill reveal">
-          <i class="pulse-dot"></i>
-          Last stop · <strong>{lastStop ? `${lastStop.name}, ${latest.data.countries[latest.data.countries.length - 1].name}` : countryLabel(latest)}</strong>
-        </span>
         <h1 class="display reveal" style="--d:1">
           Every journey,<br /><em class="accent">decoded.</em>
         </h1>
@@ -79,6 +78,10 @@ const lastStop = latest.data.route[latest.data.route.length - 1];
         <div class="hero__cta reveal" style="--d:3">
           <a class="btn btn--primary" href={url('journal/')}>Read the journal <Icon name="arrow-right" size={18} /></a>
           <a class="btn btn--ghost" href={url('map/')}><Icon name="map" size={18} /> Explore the map</a>
+          <span class="hero__pill hero__pill--inline">
+            <i class="pulse-dot"></i>
+            Last stop · <strong>{lastStop ? `${lastStop.name}, ${latest.data.countries[latest.data.countries.length - 1].name}` : countryLabel(latest)}</strong>
+          </span>
         </div>
       </div>
 
@@ -121,10 +124,11 @@ const lastStop = latest.data.route[latest.data.route.length - 1];
     {
       [
         { n: stats.countries, label: 'Countries', icon: 'globe' },
+        { n: stats.regions, label: 'States & prefectures', icon: 'landmark' },
+        { n: stats.cities, label: 'Cities', icon: 'building-2' },
         { n: stats.places, label: 'Places visited', icon: 'map-pin' },
         { n: stats.days, label: 'Days on the road', icon: 'sunrise' },
         { n: stats.km, label: 'Kilometres travelled', icon: 'route' },
-        { n: stats.regions, label: 'States & prefectures', icon: 'landmark' },
       ].map((s, i) => (
         <div class="stat reveal" style={`--d:${i}`}>
           <Icon name={s.icon} size={20} />
@@ -317,8 +321,24 @@ const lastStop = latest.data.route[latest.data.route.length - 1];
     height: 100%;
     object-fit: cover;
   }
+  .hero__slide--fit {
+    background: #050505;
+  }
+  .hero__slide--fit :global(img) {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: auto;
+    max-width: none;
+    object-fit: initial;
+    transform: translateY(-50%);
+  }
   .hero__slide.is-active :global(img) {
     animation: kenburns 14s ease-out forwards;
+  }
+  .hero__slide--fit.is-active :global(img) {
+    animation: none;
   }
   @keyframes kenburns {
     from {
@@ -392,9 +412,13 @@ const lastStop = latest.data.route[latest.data.route.length - 1];
   }
   .hero__cta {
     display: flex;
+    align-items: center;
     gap: 0.8rem;
     flex-wrap: wrap;
     margin-top: 0.4rem;
+  }
+  .hero__pill--inline {
+    margin-left: 0.15rem;
   }
 
   .hero__now {
@@ -495,11 +519,19 @@ const lastStop = latest.data.route[latest.data.route.length - 1];
       padding-bottom: 4.5rem;
     }
   }
+  @media (max-width: 640px) {
+    .hero__pill--inline {
+      width: 100%;
+      justify-content: center;
+      margin-left: 0;
+      margin-top: 0.15rem;
+    }
+  }
 
   /* ---- stats ---- */
   .stats {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     gap: 1px;
     margin-top: -2.2rem;
     position: relative;
@@ -536,9 +568,6 @@ const lastStop = latest.data.route[latest.data.route.length - 1];
   @media (max-width: 860px) {
     .stats {
       grid-template-columns: repeat(2, 1fr);
-    }
-    .stat:last-child {
-      grid-column: 1 / -1;
     }
   }
 

@@ -1,5 +1,7 @@
 /* Command-palette style search (⌘K, Ctrl+K or "/"). Index is fetched lazily from /search.json. */
 
+export {}; // makes this file a module so its top-level names stay private
+
 interface Entry {
   type: 'story' | 'tech';
   title: string;

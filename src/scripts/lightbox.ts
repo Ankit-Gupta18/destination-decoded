@@ -2,6 +2,8 @@
    Any element with `data-lb-src` (plus optional data-lb-caption / data-lb-alt / data-lb-group) opens it.
    Images inside `.prose` are upgraded automatically (caption comes from the markdown image title). */
 
+export {}; // makes this file a module so its top-level names stay private
+
 interface Item {
   src: string;
   caption: string;

@@ -1307,10 +1307,10 @@ a.chip:hover {
   font-family: var(--font-body);
 }
 .leaflet-popup-content-wrapper {
-  background: var(--surface);
-  color: var(--text);
+  background: #111113 !important;
+  color: #f4f0e8 !important;
   border-radius: 16px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: var(--shadow);
   padding: 0;
   overflow: hidden;
@@ -1318,12 +1318,16 @@ a.chip:hover {
 .leaflet-popup-content {
   margin: 0;
   min-width: 220px;
+  background: transparent;
+  color: inherit;
 }
 .leaflet-popup-tip {
-  background: var(--surface);
+  background: #111113 !important;
 }
 .leaflet-container a.leaflet-popup-close-button {
-  color: #fff;
+  color: #f4f0e8 !important;
+  background: rgba(0, 0, 0, 0.28);
+  border-radius: 999px;
   z-index: 2;
   top: 8px;
   right: 8px;
@@ -1385,6 +1389,9 @@ a.chip:hover {
 }
 .map-popup {
   display: block;
+  color: #f4f0e8 !important;
+  text-decoration: none;
+  background: #111113;
 }
 .map-popup img {
   width: 100%;
@@ -1401,13 +1408,14 @@ a.chip:hover {
   font-size: 1.05rem;
   font-weight: 500;
   line-height: 1.2;
+  color: #f4f0e8;
 }
 .map-popup__body span {
   font-size: 0.8rem;
-  color: var(--text-dim);
+  color: #bdb7ab;
 }
 .map-popup__body a {
-  color: var(--accent-2);
+  color: #ffb84d;
   font-size: 0.85rem;
   font-weight: 600;
   margin-top: 0.35rem;

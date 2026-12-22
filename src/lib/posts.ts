@@ -136,12 +136,12 @@ function haversineKm(a: { lat: number; lng: number }, b: { lat: number; lng: num
 }
 
 /**
- * Straight-line distance between every stop and the next one, in the order I visited them
- * (each visit of every post counts, so a place visited twice is passed through twice).
+ * Straight-line distance between every city-level stop and the next one, in the order I visited them
+ * (each visit of every post counts, so a city visited twice is passed through twice).
  * It is a lower bound: it ignores the winding roads and the trip home.
  */
 export function travelKm(posts: Post[]): number {
-  const legs = posts.flatMap((p) => postRanges(p).map((r) => ({ from: r.from.valueOf(), to: r.to.valueOf(), stops: p.data.route })));
+  const legs = posts.flatMap((p) => postRanges(p).map((r) => ({ from: r.from.valueOf(), to: r.to.valueOf(), stops: postCityStops(p) })));
   legs.sort((a, b) => a.from - b.from || a.to - b.to);
   const path = legs.flatMap((l) => l.stops);
   let km = 0;
@@ -162,21 +162,56 @@ export function uniqueDays(posts: Post[]): number {
 
 export function siteStats(posts: Post[]) {
   const countries = new Set<string>();
+  const cities = new Set<string>();
   const places = new Set<string>();
   const regions = new Set<string>();
   for (const p of posts) {
     p.data.countries.forEach((c) => countries.add(c.code));
+    cityNames(p).forEach((c) => cities.add(slugify(c)));
     p.data.route.forEach((r) => places.add(r.name.toLowerCase()));
     if (p.data.region) regions.add(p.data.region.toLowerCase());
   }
   return {
     trips: posts.length,
     countries: countries.size,
+    cities: cities.size,
     places: places.size,
     regions: regions.size,
     days: uniqueDays(posts),
     km: Math.round(travelKm(posts)),
   };
+}
+
+const CITY_OVERRIDES: Record<string, string[]> = {
+  'south-india-family-journey': [],
+  udaipur: ['Mount Abu', 'Udaipur'],
+};
+
+function cityNames(post: Post): string[] {
+  const override = CITY_OVERRIDES[post.id];
+  if (override) return override;
+  return post.data.title
+    .split(/\s*(?:&|\/|\+|\band\b)\s*/i)
+    .map((name) => name.trim())
+    .filter(Boolean);
+}
+
+/** City-level coordinates for overview maps. Falls back to the closest named route stop when a city is represented by a landmark. */
+export function postCityStops(post: Post): { name: string; lat: number; lng: number }[] {
+  return cityNames(post)
+    .map((name) => {
+      const citySlug = slugify(name);
+      const stop =
+        post.data.route.find((r) => slugify(r.name) === citySlug) ??
+        post.data.route.find((r) => {
+          const routeSlug = slugify(r.name);
+          return routeSlug.includes(citySlug) || citySlug.includes(routeSlug);
+        }) ??
+        post.data.route[0];
+
+      return stop ? { name, lat: stop.lat, lng: stop.lng } : null;
+    })
+    .filter((stop): stop is { name: string; lat: number; lng: number } => Boolean(stop));
 }
 
 /** States / prefectures covered by a set of posts, most visited first. */
