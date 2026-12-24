@@ -45,6 +45,34 @@ const cities = [
 ];
 
 const lastCity = postCityStops(latest).at(-1);
+
+// Reader stats: take a snapshot at build time so the section shows even when the visitor's browser
+// blocks goatcounter.com. The browser then refreshes it live (src/scripts/home-stats.ts) when it can.
+const gcCode = SITE.analytics.goatcounter;
+async function counter(path: string) {
+  try {
+    const clean = path.length > 1 ? path.replace(/\/+$/, '') || '/' : path;
+    const res = await fetch(`https://${gcCode}.goatcounter.com/counter/${encodeURIComponent(clean)}.json`, {
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return null;
+    const j = (await res.json()) as { count?: string; count_unique?: string };
+    const num = (v?: string) => Number((v ?? '').replace(/\D/g, '')) || 0;
+    return j.count ? { views: num(j.count), unique: num(j.count_unique) } : null;
+  } catch {
+    return null;
+  }
+}
+const readable = posts.filter((p) => !p.data.comingSoon);
+const snapTotal = gcCode && import.meta.env.PROD ? await counter('TOTAL') : null;
+const snapPosts = snapTotal ? await Promise.all(readable.map(async (p) => ({ id: p.id, c: await counter(postUrl(p)) }))) : [];
+const snapRank = snapPosts
+  .filter((r) => r.c && r.c.views > 0)
+  .sort((a, b) => b.c!.views - a.c!.views)
+  .slice(0, 5);
+const snapMax = snapRank[0]?.c?.views ?? 1;
+const snapById = new Map(snapRank.map((r) => [r.id, r.c!.views]));
+const fmt = (n: number) => n.toLocaleString('en-IN');
 ---
 
 <BaseLayout hero>
@@ -226,7 +254,7 @@ const lastCity = postCityStops(latest).at(-1);
 
   {
     SITE.analytics.goatcounter && (
-      <section class="section container reader-stats" id="reader-stats" data-home-stats hidden style="padding-top:0">
+      <section class="section container reader-stats" id="reader-stats" data-home-stats hidden={!snapTotal} style="padding-top:0">
         <div class="section-head">
           <div>
             <span class="eyebrow">Reader stats</span>
@@ -237,27 +265,37 @@ const lastCity = postCityStops(latest).at(-1);
           <div class="rs__totals">
             <div class="rs__card">
               <Icon name="eye" size={20} />
-              <strong data-stat-views>0</strong>
+              <strong data-stat-views>{snapTotal ? fmt(snapTotal.views) : '0'}</strong>
               <span>Page views</span>
             </div>
             <div class="rs__card">
               <Icon name="users" size={20} />
-              <strong data-stat-visitors>0</strong>
+              <strong data-stat-visitors>{snapTotal ? fmt(snapTotal.unique) : '0'}</strong>
               <span>Unique visitors</span>
             </div>
           </div>
-          <div class="rs__top" data-top hidden>
+          <div class="rs__top" data-top hidden={snapRank.length === 0}>
             <h3>Most read trips</h3>
             <ol data-top-list>
-              {posts.filter((p) => !p.data.comingSoon).map((p) => (
-                <li data-top-item data-path={postUrl(p)} hidden>
-                  <a href={postUrl(p)}>
-                    <span class="rs__name">{p.data.title}</span>
-                    <span class="rs__bar"></span>
-                    <small data-top-views></small>
-                  </a>
-                </li>
-              ))}
+              {[...readable]
+                .sort((a, b) => (snapById.get(b.id) ?? 0) - (snapById.get(a.id) ?? 0))
+                .map((p) => {
+                  const v = snapById.get(p.id);
+                  return (
+                    <li
+                      data-top-item
+                      data-path={postUrl(p)}
+                      hidden={v === undefined}
+                      style={v !== undefined ? `--w:${Math.max(6, Math.round((v / snapMax) * 100))}%` : undefined}
+                    >
+                      <a href={postUrl(p)}>
+                        <span class="rs__name">{p.data.title}</span>
+                        <span class="rs__bar"></span>
+                        <small data-top-views>{v !== undefined ? `${fmt(v)} ${v === 1 ? 'view' : 'views'}` : ''}</small>
+                      </a>
+                    </li>
+                  );
+                })}
             </ol>
           </div>
         </div>
