@@ -126,4 +126,3 @@ Nahargarh in the evening gave the trip its wide-angle moment. Watching Jaipur li
 
 We stayed in Jaipur close enough to cover the old city and fort side comfortably. It worked well for both sightseeing and the wedding plan.
 
-## Trip Gallery

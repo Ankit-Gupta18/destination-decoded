@@ -72,4 +72,3 @@ Cooking biryani, playing games and cutting cake for bhaiya-bhabhi's anniversary 
 
 We stayed at an Airbnb in Kasauli with a beautiful balcony facing the hills. The stay was ideal for a relaxed family evening.
 
-## Trip Gallery

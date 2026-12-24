@@ -185,4 +185,3 @@ The snow day had the loudest memories, but the roads between places were also be
 
 We stayed at Hotel Skyline View in Manali. It was a convenient base for local sightseeing, Solang Valley and the Kullu/Naggar side.
 
-## Trip Gallery

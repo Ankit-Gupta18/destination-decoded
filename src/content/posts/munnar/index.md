@@ -74,4 +74,3 @@ Lakkam Waterfalls gave the day its fun side again. After the stress of the previ
 
 We stayed in Munnar after returning from Kolukkumalai. It was a practical base because Akshay needed rest and medical care, and we could still cover the nearby plantation and waterfall side.
 
-## Trip Gallery

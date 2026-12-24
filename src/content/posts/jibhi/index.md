@@ -119,4 +119,3 @@ The last stretch through Tirthan also had that same calm energy. Even after the 
 
 We stayed at The Hosteller Shoja. It worked well for this itinerary because Shoja was peaceful, close enough for Raghupur Fort, and still easy to connect with Jibhi and Tirthan Valley by cab.
 
-## Trip Gallery

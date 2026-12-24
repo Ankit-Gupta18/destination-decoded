@@ -119,4 +119,3 @@ The sunrise shoot gave the trip its best-looking photos, while the spoiled chutn
 
 ![Golden beach silhouette from the Puri photo shoot](./trip-gallery/photo-14.jpg "Golden beach silhouette from the Puri photo shoot")
 
-## Trip Gallery

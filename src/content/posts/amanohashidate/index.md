@@ -85,4 +85,3 @@ Miyama added a fairytale ending with thatched-roof houses and a slower countrysi
 
 This was a day tour from our Osaka/Kyoto base, so there was no separate stay at Amanohashidate.
 
-## Trip Gallery

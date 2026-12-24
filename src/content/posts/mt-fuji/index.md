@@ -105,4 +105,3 @@ The small convenience-store and street stops were fun too because they showed ho
 
 This was a day trip from Tokyo, so there was no separate stay near Mount Fuji. The tour started and ended with Tokyo as the base.
 
-## Trip Gallery

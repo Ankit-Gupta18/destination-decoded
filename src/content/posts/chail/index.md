@@ -69,4 +69,3 @@ By evening, the bonfire, chai, snacks and games turned the villa into the whole 
 
 We stayed at an Airbnb villa in Chail, located high on the mountain with wide valley views. The stay itself was the main part of this stop.
 
-## Trip Gallery

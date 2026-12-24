@@ -139,4 +139,3 @@ The second half of the trip became more playful, especially at Haleri Waterfalls
 
 We stayed at an Airbnb in Coorg and used scooters for local travel. It worked well because most of the trip was about moving between hills, waterfalls and small roads.
 
-## Trip Gallery

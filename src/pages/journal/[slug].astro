@@ -7,6 +7,7 @@ import Stars from '../../components/Stars.astro';
 import PostCard from '../../components/PostCard.astro';
 import TravelMap from '../../components/TravelMap.astro';
 import Giscus from '../../components/Giscus.astro';
+import { galleryOrientations } from '../../lib/gallery';
 import { STAY_TYPES, PLACE_TYPES } from '../../lib/meta';
 import {
   getPosts, url, postUrl, countryUrl, flag, postDates, formatDate, tripDays, readingTime, relatedPosts, countryLabel, type Post,
@@ -29,13 +30,10 @@ const minutes = readingTime(post.body);
 const related = relatedPosts(post, posts, 3);
 const og = await getImage({ src: d.cover, width: 1200, height: 630, format: 'jpg' });
 
-const gallery = await Promise.all(
-  d.gallery.map(async (g) => ({
-    ...g,
-    orientation: g.src.width >= g.src.height ? 'landscape' : 'portrait',
-    full: (await getImage({ src: g.src, width: 2000, format: 'webp' })).src,
-  })),
-);
+// Gallery photos are passphrase-locked: they are encrypted at build time (see
+// src/pages/gallery-data) and must never be run through astro:assets here, or the
+// plain images would be published to /_astro. Only the layout hint is used.
+const gallery = (await galleryOrientations(post)).map((orientation) => ({ orientation }));
 
 const placeTypes = [...new Set(d.places.map((p) => p.type))];
 const mapStops = d.route;
@@ -312,27 +310,47 @@ const shareText = encodeURIComponent(`${d.title} · Destination Decoded`);
 
       {
         gallery.length > 0 && (
-          <section class="block" id="gallery">
+          <section class="block" id="gallery" data-gallery data-gallery-base={url(`gallery-data/${post.id}/`)}>
             <header class="block__head">
               <span class="eyebrow">{gallery.length} {gallery.length === 1 ? 'frame' : 'frames'} · scroll sideways</span>
-              <h2 class="block__title">Trip gallery</h2>
+              <h2 class="block__title">
+                Trip gallery
+                <span class="gallery-badge" data-gallery-badge><Icon name="lock" size={15} /> Locked</span>
+              </h2>
             </header>
-            <div class:list={['gallery', { 'gallery--single': gallery.length === 1 }]}>
-              {gallery.map((g) => (
-                <figure class:list={['gallery__item', `gallery__item--${g.orientation}`, 'reveal']}>
-                  <button
-                    type="button"
-                    data-lb-src={g.full}
-                    data-lb-group="post"
-                    data-lb-caption={g.caption ?? g.alt}
-                    data-lb-alt={g.alt}
-                    aria-label={`Open photo: ${g.alt}`}
-                  >
-                    <Image src={g.src} alt={g.alt} widths={[500, 800, 1200]} sizes="(min-width: 900px) 360px, 82vw" loading="lazy" />
-                    <span class="gallery__zoom"><Icon name="expand" size={16} /></span>
-                  </button>
-                </figure>
-              ))}
+            <div class="gallery-wrap is-locked" data-gallery-wrap>
+              <div class:list={['gallery', { 'gallery--single': gallery.length === 1 }]} aria-hidden="true" data-gallery-track>
+                {gallery.map((g) => (
+                  <figure class:list={['gallery__item', `gallery__item--${g.orientation}`]} data-gallery-item>
+                    <button type="button" tabindex="-1" disabled>
+                      <img class="gallery__img" alt="" decoding="async" />
+                      <span class="gallery__zoom"><Icon name="expand" size={16} /></span>
+                    </button>
+                  </figure>
+                ))}
+              </div>
+              <form class="gallery-lock" data-gallery-form autocomplete="off" novalidate>
+                <span class="gallery-lock__icon"><Icon name="lock" size={22} /></span>
+                <h3 class="gallery-lock__title">This gallery is private</h3>
+                <p class="gallery-lock__text">Enter the passphrase to see the photos.</p>
+                <div class="gallery-lock__row">
+                  <label class="sr-only" for={`gallery-pass-${post.id}`}>Passphrase</label>
+                  <input
+                    id={`gallery-pass-${post.id}`}
+                    type="password"
+                    name="passphrase"
+                    placeholder="Passphrase"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    autocorrect="off"
+                    spellcheck="false"
+                    required
+                    data-gallery-input
+                  />
+                  <button type="submit" class="gallery-lock__btn" data-gallery-submit>Unlock</button>
+                </div>
+                <p class="gallery-lock__error" role="alert" data-gallery-error hidden></p>
+              </form>
             </div>
           </section>
         )
@@ -395,6 +413,10 @@ const shareText = encodeURIComponent(`${d.title} · Destination Decoded`);
     )
   }
 </BaseLayout>
+
+<script>
+  import '../../scripts/gallery-lock';
+</script>
 
 <script>
   /* reading progress */
@@ -1033,6 +1055,146 @@ const shareText = encodeURIComponent(`${d.title} · Destination Decoded`);
     .gallery__zoom {
       opacity: 1;
       transform: none;
+    }
+  }
+
+  /* ---- passphrase lock ---- */
+  .gallery-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-left: 0.7rem;
+    padding: 0.25rem 0.65rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    font-family: var(--font-body, inherit);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+  .gallery-badge[hidden] {
+    display: none;
+  }
+  .gallery-wrap {
+    position: relative;
+  }
+  .gallery__img {
+    opacity: 0;
+    transition: opacity 0.5s var(--ease), transform 1.2s var(--ease);
+  }
+  .gallery__img.is-ready {
+    opacity: 1;
+  }
+  .gallery-wrap.is-locked .gallery {
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+  }
+  .gallery-wrap.is-locked .gallery__item button {
+    cursor: default;
+    background:
+      radial-gradient(120% 90% at 20% 10%, rgba(255, 122, 61, 0.16), transparent 60%),
+      linear-gradient(135deg, var(--surface-2), var(--surface));
+    filter: blur(1.5px);
+  }
+  .gallery-wrap.is-locked .gallery__img,
+  .gallery-wrap.is-locked .gallery__zoom {
+    display: none;
+  }
+  .gallery-lock {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 1rem;
+    text-align: center;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--bg, #0b0b0c) 62%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .gallery-wrap:not(.is-locked) .gallery-lock {
+    display: none;
+  }
+  .gallery-lock__icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--accent, #ff7a3d);
+    margin-bottom: 0.3rem;
+  }
+  .gallery-lock__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+  }
+  .gallery-lock__text {
+    margin: 0 0 0.6rem;
+    color: var(--text-dim);
+    font-size: 0.92rem;
+  }
+  .gallery-lock__row {
+    display: flex;
+    gap: 0.5rem;
+    width: min(100%, 360px);
+  }
+  .gallery-lock__row input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: inherit;
+    font: inherit;
+    font-size: 16px; /* stops iOS zooming into the field */
+  }
+  .gallery-lock__row input:focus-visible {
+    outline: 2px solid var(--accent, #ff7a3d);
+    outline-offset: 1px;
+  }
+  .gallery-lock__btn {
+    padding: 0.7rem 1.1rem;
+    border: 0;
+    border-radius: 10px;
+    background: var(--accent, #ff7a3d);
+    color: #1a0d05;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .gallery-lock__btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .gallery-lock__error {
+    margin: 0.5rem 0 0;
+    color: #ff6b6b;
+    font-size: 0.88rem;
+  }
+  .gallery-lock.is-wrong .gallery-lock__row {
+    animation: gallery-shake 0.4s;
+  }
+  @keyframes gallery-shake {
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gallery-lock.is-wrong .gallery-lock__row {
+      animation: none;
     }
   }
   @media (max-width: 560px) {

@@ -54,8 +54,11 @@ const posts = defineCollection({
       day: z.string().optional(),
     });
 
+    // Gallery photos are passphrase-locked, so they are plain file paths (relative to the
+    // post folder) rather than image(): image() would publish the originals unprotected.
+    // They are encrypted at build time instead (src/pages/gallery-data).
     const photo = z.object({
-      src: image(),
+      src: z.string(),
       alt: z.string(),
       caption: z.string().optional(),
     });

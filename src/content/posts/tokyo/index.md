@@ -131,4 +131,3 @@ The shopping day was almost a separate itinerary: chocolates, KitKats, skincare,
 
 Tokyo was our base at the start and end of the Japan trip. The stay was mainly for city access, station connections, shopping and the airport return.
 
-## Trip Gallery

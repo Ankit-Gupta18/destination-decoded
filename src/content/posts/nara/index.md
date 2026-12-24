@@ -94,4 +94,3 @@ Returning to Kyoto and ending near Kimono Forest gave the day a colorful finish,
 
 Nara was a day trip from our Kyoto stay, so there was no separate hotel in Nara.
 
-## Trip Gallery

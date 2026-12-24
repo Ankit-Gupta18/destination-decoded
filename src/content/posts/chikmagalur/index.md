@@ -120,4 +120,3 @@ Z Point was the most dramatic part. The ride towards the trek kept moving closer
 
 We stayed at an Airbnb in Chikmagalur with a mountain view outside the stay. It became a big part of the trip because we spent time playing, celebrating and relaxing there.
 
-## Trip Gallery

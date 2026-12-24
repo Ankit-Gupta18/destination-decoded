@@ -80,4 +80,3 @@ The slower day mattered too. Walking around markets and nearby streets gave us t
 
 We stayed in Osaka for the city chapter of the Japan trip. It was convenient for Dotonbori, Osaka Castle, markets and day-tour connections.
 
-## Trip Gallery

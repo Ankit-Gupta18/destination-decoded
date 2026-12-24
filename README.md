@@ -55,11 +55,21 @@ How the stats are worked out:
 - **Kilometres travelled**: straight-line distance from each place to the next one in date order (a lower bound; it ignores winding roads and the trip home).
 - **States & prefectures**: the distinct `region` values.
 
+## Locked trip galleries
+
+The "Trip gallery" sections are behind a passphrase. At build time every gallery photo is resized and encrypted (AES-256-GCM, key from PBKDF2) into `dist/gallery-data/`; the browser decrypts it after the visitor types the passphrase. The passphrase is exact and case-sensitive, and it is **not** stored in the repo:
+
+- Locally: put `GALLERY_PASSPHRASE=...` in a `.env` file (gitignored, see `.env.example`).
+- On GitHub: **Settings → Secrets and variables → Actions → New repository secret**, name `GALLERY_PASSPHRASE`.
+
+The build fails if it is missing, so the photos can never be published unprotected. Gallery `src` paths in a post's front matter are plain strings (`./trip-gallery/photo-01.jpg`), not `image()`, so the originals are never copied into the site. Photos used elsewhere (covers, stays, inline story images) stay public.
+
 ## Deploy on GitHub Pages
 
 1. Create a GitHub repo and push this project to the `main` branch.
-2. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. Push. `.github/workflows/deploy.yml` builds the site and publishes it.
+2. Add the `GALLERY_PASSPHRASE` secret (see above).
+3. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+4. Push. `.github/workflows/deploy.yml` builds the site and publishes it.
 
 The workflow detects the right URL automatically:
 

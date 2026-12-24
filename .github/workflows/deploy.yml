@@ -45,6 +45,9 @@ jobs:
 
       - run: npm ci
       - run: npm run build
+        env:
+          # Encrypts the trip galleries. Add it under Settings > Secrets and variables > Actions.
+          GALLERY_PASSPHRASE: ${{ secrets.GALLERY_PASSPHRASE }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

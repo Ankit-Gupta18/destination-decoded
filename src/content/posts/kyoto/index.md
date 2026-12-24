@@ -190,4 +190,3 @@ The TeamLab and night-light moments added a modern ending to the city. It made K
 
 Kyoto was our base for Kyoto city and the Nara day trip. The stay helped us cover markets, evening lanes, Arashiyama, Fushimi Inari and station connections comfortably.
 
-## Trip Gallery

@@ -64,4 +64,3 @@ The best part was how easy it felt to move from shrine and temple spaces to open
 
 This was a day trip from Tokyo, so there was no separate stay in Enoshima or Kamakura.
 
-## Trip Gallery

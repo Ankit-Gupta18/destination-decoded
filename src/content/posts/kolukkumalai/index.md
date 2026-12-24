@@ -99,4 +99,3 @@ Even with Akshay's fracture changing the mood completely, the trip stayed unforg
 
 We stayed in a tent stay at Kolukkumalai base camp. It was a good fit for the sunrise plan because we could start very early for the jeep ride without travelling from far away.
 
-## Trip Gallery

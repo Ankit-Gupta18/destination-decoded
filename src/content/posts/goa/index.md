@@ -146,4 +146,3 @@ The South Goa stretch had its own adventure because of the scooter ride and the 
 
 We stayed in Airbnb villas, first in North Goa and then in South Goa. The pool at both stays became a big part of the trip.
 
-## Trip Gallery
