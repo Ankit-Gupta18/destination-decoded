@@ -94,6 +94,12 @@ export function readingTime(body = ''): number {
 
 /* ---------- aggregates ---------- */
 
+const HIDDEN_UI_TAGS = new Set(['coast', 'temples', 'day-trip']);
+
+export function visibleTags(tags: string[]) {
+  return tags.filter((tag) => !HIDDEN_UI_TAGS.has(tag.toLowerCase()));
+}
+
 export function allCountries(posts: Post[]) {
   const map = new Map<string, { name: string; code: string; posts: Post[] }>();
   for (const post of posts) {
@@ -108,7 +114,7 @@ export function allCountries(posts: Post[]) {
 
 export function allTags(posts: Post[]) {
   const map = new Map<string, number>();
-  for (const post of posts) for (const t of post.data.tags) map.set(t, (map.get(t) ?? 0) + 1);
+  for (const post of posts) for (const t of visibleTags(post.data.tags)) map.set(t, (map.get(t) ?? 0) + 1);
   return [...map.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 }
 

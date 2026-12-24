@@ -115,6 +115,16 @@ const structuredData = [
         document.documentElement.classList.add('js');
       })();
     </script>
+    {
+      SITE.analytics.goatcounter && import.meta.env.PROD && (
+        <script
+          is:inline
+          async
+          src="https://gc.zgo.at/count.js"
+          data-goatcounter={`https://${SITE.analytics.goatcounter}.goatcounter.com/count`}
+        />
+      )
+    }
     <slot name="head" />
   </head>
   <body>
@@ -124,6 +134,7 @@ const structuredData = [
       <slot />
     </main>
     <Footer />
+    <div hidden data-goatcounter-code={SITE.analytics.goatcounter}></div>
 
     <Lightbox />
     <SearchPalette />
@@ -136,6 +147,7 @@ const structuredData = [
       import '../scripts/ui';
       import '../scripts/lightbox';
       import '../scripts/palette';
+      import '../scripts/views';
     </script>
   </body>
 </html>

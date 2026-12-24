@@ -1,5 +1,5 @@
 import { getImage } from 'astro:assets';
-import { getPosts, postUrl, countryLabel, formatDate } from '../lib/posts';
+import { getPosts, postUrl, countryLabel, formatDate, visibleTags } from '../lib/posts';
 import { getTechPosts, techUrl, SERIES } from '../lib/tech';
 
 /** Static search index consumed by the ⌘K palette. */
@@ -13,7 +13,7 @@ export async function GET() {
       subtitle: p.data.subtitle ?? p.data.description,
       url: postUrl(p),
       meta: p.data.region ? `${p.data.region}, ${countryLabel(p)}` : countryLabel(p),
-      tags: p.data.tags,
+      tags: visibleTags(p.data.tags),
       places: [...(p.data.region ? [p.data.region] : []), ...p.data.route.map((r) => r.name), ...p.data.places.map((x) => x.name), ...p.data.stays.map((s) => s.name)],
       date: formatDate(p.data.date, 'month'),
       img: (await getImage({ src: p.data.cover, width: 160, height: 120, format: 'webp' })).src,

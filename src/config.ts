@@ -49,6 +49,15 @@ export const SITE = {
     categoryId: '',
   },
 
+  /**
+   * Optional visitor analytics powered by GoatCounter (https://www.goatcounter.com): free, no cookies,
+   * no consent banner. Sign up, pick a site code (the "xyz" in xyz.goatcounter.com) and put it here.
+   * Leave '' to switch analytics and the view counters off.
+   */
+  analytics: {
+    goatcounter: 'ankit18gupta',
+  },
+
   faq: [
     {
       q: 'Where have you been so far?',

@@ -65,7 +65,10 @@ const socials = [
 
   <div class="footer-bottom">
     <div class="container" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap">
-      <span>© {year} {SITE.author.name}. All photographs and words are mine unless noted.</span>
+      <span>
+        © {year} {SITE.author.name}. All photographs and words are mine unless noted.
+        {SITE.analytics.goatcounter && <span class="footer-views" data-views-total hidden> · <b></b> visits</span>}
+      </span>
       <span>Made with <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a> · Hosted on GitHub Pages</span>
     </div>
   </div>

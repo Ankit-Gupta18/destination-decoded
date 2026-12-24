@@ -7,10 +7,11 @@ import Stars from '../../components/Stars.astro';
 import PostCard from '../../components/PostCard.astro';
 import TravelMap from '../../components/TravelMap.astro';
 import Giscus from '../../components/Giscus.astro';
+import { SITE } from '../../config';
 import { galleryOrientations } from '../../lib/gallery';
 import { STAY_TYPES, PLACE_TYPES } from '../../lib/meta';
 import {
-  getPosts, url, postUrl, countryUrl, flag, postDates, formatDate, tripDays, readingTime, relatedPosts, countryLabel, type Post,
+  getPosts, url, postUrl, countryUrl, flag, postDates, formatDate, tripDays, readingTime, relatedPosts, countryLabel, visibleTags, type Post,
 } from '../../lib/posts';
 
 export async function getStaticPaths() {
@@ -28,6 +29,7 @@ const { Content, headings } = await render(post);
 const days = tripDays(post);
 const minutes = readingTime(post.body);
 const related = relatedPosts(post, posts, 3);
+const tags = visibleTags(d.tags);
 const og = await getImage({ src: d.cover, width: 1200, height: 630, format: 'jpg' });
 
 // Gallery photos are passphrase-locked: they are encrypted at build time (see
@@ -357,15 +359,16 @@ const shareText = encodeURIComponent(`${d.title} · Destination Decoded`);
       }
 
       <footer class="post-foot">
-        {d.tags.length > 0 && (
+        {tags.length > 0 && (
           <div class="chip-row">
-            {d.tags.map((t) => (
+            {tags.map((t) => (
               <a class="chip" href={url(`journal/?q=${encodeURIComponent(t)}`)}>#{t}</a>
             ))}
           </div>
         )}
         <p class="post-foot__note">
           Visited {postDates(post)}.
+          {SITE.analytics.goatcounter && <span class="post-foot__views" data-views-page hidden> · <b></b> views from <b data-unique></b> readers</span>}
         </p>
       </footer>
 

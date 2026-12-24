@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 import Icon from '../../components/Icon.astro';
-import { getPosts, allCountries, flag, tripDays } from '../../lib/posts';
+import { getPosts, allCountries, flag, tripDays, visibleTags } from '../../lib/posts';
 
 const posts = await getPosts();
 const countries = allCountries(posts);
@@ -15,7 +15,7 @@ const haystack = (p: (typeof posts)[number]) =>
     p.data.description,
     p.data.region ?? '',
     p.data.countries.map((c) => c.name).join(' '),
-    p.data.tags.join(' '),
+    visibleTags(p.data.tags).join(' '),
     p.data.route.map((r) => r.name).join(' '),
     p.data.places.map((x) => x.name).join(' '),
   ]
