@@ -8,8 +8,10 @@ export interface Counts {
 }
 
 export async function loadCounts(code: string, path: string): Promise<Counts | null> {
+  // GoatCounter stores paths without a trailing slash (except the bare root "/")
+  const clean = path.length > 1 ? path.replace(/\/+$/, '') || '/' : path;
   try {
-    const res = await fetch(`https://${code}.goatcounter.com/counter/${encodeURIComponent(path)}.json`);
+    const res = await fetch(`https://${code}.goatcounter.com/counter/${encodeURIComponent(clean)}.json`);
     if (!res.ok) return null;
     const j = (await res.json()) as { count?: string; count_unique?: string };
     if (!j.count) return null;
