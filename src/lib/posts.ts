@@ -94,10 +94,8 @@ export function readingTime(body = ''): number {
 
 /* ---------- aggregates ---------- */
 
-const HIDDEN_UI_TAGS = new Set(['coast', 'temples', 'day-trip']);
-
-export function visibleTags(tags: string[]) {
-  return tags.filter((tag) => !HIDDEN_UI_TAGS.has(tag.toLowerCase()));
+export function visibleTags(_tags: string[]) {
+  return [];
 }
 
 export function allCountries(posts: Post[]) {

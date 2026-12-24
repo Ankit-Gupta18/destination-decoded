@@ -56,6 +56,8 @@ export const SITE = {
    */
   analytics: {
     goatcounter: 'ankit18gupta',
+    /** true once "Allow public view" is switched on in GoatCounter: adds a "Full stats" link on the homepage */
+    publicDashboard: false,
   },
 
   faq: [
