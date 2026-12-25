@@ -14,9 +14,9 @@ export const SITE = {
     role: 'Software engineer, traveller, note-taker',
     location: 'India, with the next trip usually open in another tab',
     bio: [
-      'I started Destination Decoded as a notebook for myself: a place to keep the small things that photos alone never hold. The name of the tiny café where it rained for an hour. The guesthouse host who walked me to the bus stop. The exact smell of a night market.',
-      'So far the diary covers India and Japan: temples in Tamil Nadu, hill stations in Himachal and Kerala, Udaipur and Jaipur, and a long October in Tokyo, Kyoto and Osaka. The trips are done and the photos are saved. The stories are being written one place at a time, which is why many pages still say "coming soon".',
-      'By day I write software. The Tech tab is where I keep my engineering notes, starting with my Google Summer of Code 2022 diary with the Wikimedia Foundation. It is kept apart from the travel stories, so you can read either one without the other.',
+      'Destination Decoded began as my private travel notebook: a place for the details that make a trip feel bigger than its photographs. The mood of a street, the warmth of a stay, the conversations between stops, and the small pauses that turn movement into memory.',
+      'Right now, this diary moves between India and Japan: temple mornings in Tamil Nadu, misty hill roads in Himachal and Kerala, royal colors in Udaipur and Jaipur, and an October full of trains, neon, shrines and quiet lanes across Tokyo, Kyoto and Osaka. The trips are complete, the photos are waiting, and the stories are being shaped one destination at a time.',
+      'When I am not decoding places, I write software. The Tech section is a separate shelf for my engineering notes, beginning with my Google Summer of Code 2022 diary with the Wikimedia Foundation, so travel memories and code journals can each have their own rhythm.',
     ],
     /** profile photo shown on the About page: src/assets/author.jpg (square crop works best) */
     quote: 'Not all those who wander are lost, but some of us definitely missed the last train.',
