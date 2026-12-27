@@ -66,10 +66,8 @@ async function counter(path: string) {
 const readable = posts.filter((p) => !p.data.comingSoon);
 const snapTotal = gcCode && import.meta.env.PROD ? await counter('TOTAL') : null;
 const snapPosts = snapTotal ? await Promise.all(readable.map(async (p) => ({ id: p.id, c: await counter(postUrl(p)) }))) : [];
-const snapRank = snapPosts
-  .filter((r) => r.c && r.c.views > 0)
-  .sort((a, b) => b.c!.views - a.c!.views)
-  .slice(0, 5);
+const snapRead = snapPosts.filter((r) => r.c && r.c.views > 0).sort((a, b) => b.c!.views - a.c!.views);
+const snapRank = snapRead.slice(0, 5);
 const snapMax = snapRank[0]?.c?.views ?? 1;
 const snapById = new Map(snapRank.map((r) => [r.id, r.c!.views]));
 const fmt = (n: number) => n.toLocaleString('en-IN');
@@ -350,12 +348,12 @@ const fmt = (n: number) => n.toLocaleString('en-IN');
             <div class="rs__card">
               <Icon name="eye" size={20} />
               <strong data-stat-views>{snapTotal ? fmt(snapTotal.views) : '0'}</strong>
-              <span>Page views</span>
+              <span>Page visits</span>
             </div>
             <div class="rs__card">
-              <Icon name="users" size={20} />
-              <strong data-stat-visitors>{snapTotal ? fmt(snapTotal.unique) : '0'}</strong>
-              <span>Unique visitors</span>
+              <Icon name="book-open" size={20} />
+              <strong data-stat-trips>{snapRead.length ? fmt(snapRead.length) : '–'}</strong>
+              <span>Trips read</span>
             </div>
           </div>
           <div class="rs__top" data-top hidden={snapRank.length === 0}>
