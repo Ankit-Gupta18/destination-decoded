@@ -27,7 +27,7 @@ export const SITE = {
     instagram: 'https://instagram.com/ankit_18.in',
     youtube: '',
     x: '',
-    github: 'https://github.com/Ankit-Gupta18',
+    github: '',
     email: '',
   },
 
@@ -81,7 +81,7 @@ export const SITE = {
     },
     {
       q: 'How can I get in touch?',
-      a: 'Connect with me on Instagram (@ankit_18.in). For anything tech or open source, my GitHub is Ankit-Gupta18.',
+      a: 'Connect with me on Instagram (@ankit_18.in) and send a message. I read them all.',
     },
   ],
 } as const;
